@@ -1037,3 +1037,19 @@ p { margin: 0 0 14px; }
   .foot-icon { width: 18px; height: 18px; flex-basis: 18px; }
   .foot-event li, .foot-icon-link { gap: 6px; overflow-wrap: anywhere; }
 }
+
+/* Phones and tablets: Register now stays in the header bar next to the menu button. */
+.header-cta { display: none; }
+@media (max-width: 1080px) {
+  .header-inner { gap: 10px; }
+  .header-cta { display: inline-flex; margin-left: auto; white-space: nowrap; }
+  .nav .btn { display: none; }
+}
+@media (max-width: 380px) {
+  .header-cta { padding-inline: 14px; font-size: 13px; }
+  .brand img { height: 46px; }
+}
+/* Phones: the page stays on the hero until its intro has played. */
+@media (max-width: 760px) {
+  html.hero-holding, html.hero-holding body { overflow: hidden; overscroll-behavior: none; }
+}

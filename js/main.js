@@ -126,6 +126,7 @@
         set(monument, '--rise-y', `${92 * (1 - reveal)}px`);
       });
 
+      doc.classList.toggle('hero-holding', startedAt !== undefined && !complete && !followAnchor && !pinned());
       next.hidden = startedAt !== undefined && !complete;
       next.setAttribute('aria-label', complete ? 'Continue to event details' : 'Reveal the Delhi skyline');
       frame = startedAt !== undefined && !complete ? requestAnimationFrame(paint) : 0;
@@ -161,7 +162,12 @@
     const pinned = () => getComputedStyle(stage).position === 'sticky' && travel() > 8;
     const holdForReveal = () => {
       if (complete || shortLandscape.matches) return false;
-      if (!pinned()) { followAnchor = false; startSequence(); return false; }
+      if (!pinned()) {
+        // Phones: hold the page at the top until the intro has played.
+        if (followAnchor || window.scrollY > 10) return false;
+        startSequence();
+        return true;
+      }
       const bounds = hero.getBoundingClientRect();
       if (bounds.top > 8 || bounds.bottom < stage.offsetHeight - 8) return false;
       followAnchor = false;
@@ -179,9 +185,17 @@
       touchStartY = event.touches.length === 1 ? event.touches[0].clientY : undefined;
     }, { passive: true });
     window.addEventListener('touchmove', (event) => {
-      if (touchStartY !== undefined && event.touches.length === 1 && touchStartY - event.touches[0].clientY > 12 && holdForReveal()) {
-        event.preventDefault();
+      if (touchStartY === undefined || event.touches.length !== 1 || event.target.closest('.a11y-ui, .nav')) return;
+      const dy = touchStartY - event.touches[0].clientY;
+      if (!pinned()) {
+        // Cancel from the very first move so the browser never starts a scroll it has to undo.
+        if (!complete && !shortLandscape.matches && !followAnchor && window.scrollY <= 10 && dy >= 0) {
+          event.preventDefault();
+          if (dy > 6) holdForReveal();
+        }
+        return;
       }
+      if (dy > 12 && holdForReveal()) event.preventDefault();
     }, { capture: true, passive: false });
     window.addEventListener('keydown', (event) => {
       if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
@@ -216,7 +230,7 @@
     });
     document.addEventListener('click', (event) => {
       const link = event.target.closest('a[href^="#"]');
-      if (link) followAnchor = true;
+      if (link) { followAnchor = true; doc.classList.remove('hero-holding'); }
     });
     window.addEventListener('scroll', onHeroScroll, { passive: true });
     window.addEventListener('resize', queue);
