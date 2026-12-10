@@ -983,11 +983,12 @@ p { margin: 0 0 14px; }
   height: clamp(124px, 22vw, 352px);
   background: radial-gradient(ellipse at 50% 88%, #ffe7dc 0%, transparent 55%), linear-gradient(#faf5fc, #fffaf8);
 }
-.foot-home .foot-mon { bottom: 10%; height: 74%; }
-.foot-home .foot-tree-left { --x: 8%; --y: 13%; --w: 14%; }
-.foot-home .foot-tree-middle { --x: 36%; --y: 13%; --w: 8%; }
-.foot-home .foot-tree-violet { --x: 64%; --y: 13%; --w: 7%; }
-.foot-home .foot-tree-right { --x: 92%; --y: 12%; --w: 13%; }
+.foot-home .foot-mon { bottom: 13%; height: 70%; }
+.foot-home .foot-mon-center { height: 78%; }
+.foot-home .foot-tree-left { --x: 6.5%; --y: 13%; --w: 12%; }
+.foot-home .foot-tree-middle { --x: 35%; --y: 13%; --w: 6.5%; }
+.foot-home .foot-tree-violet { --x: 64.5%; --y: 13%; --w: 6%; }
+.foot-home .foot-tree-right { --x: 93.5%; --y: 12%; --w: 11.5%; }
 .foot-home .foot-body { background: var(--footer-indigo); padding-block: clamp(28px, 4vw, 56px) clamp(30px, 4.5vw, 64px); }
 .foot-home .foot-grid {
   grid-template-columns: 1.15fr 1fr 1fr .8fr;
