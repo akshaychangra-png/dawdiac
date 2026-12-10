@@ -156,8 +156,12 @@
       }
       queue();
     };
+    // On phones the stage is not sticky (it scrolls with the page), so the reveal
+    // starts on the first scroll but never holds or snaps the page back.
+    const pinned = () => getComputedStyle(stage).position === 'sticky' && travel() > 8;
     const holdForReveal = () => {
       if (complete || shortLandscape.matches) return false;
+      if (!pinned()) { followAnchor = false; startSequence(); return false; }
       const bounds = hero.getBoundingClientRect();
       if (bounds.top > 8 || bounds.bottom < stage.offsetHeight - 8) return false;
       followAnchor = false;
@@ -195,6 +199,7 @@
 
       const start = y + bounds.top;
       startSequence();
+      if (!pinned()) return;
 
       // Keep the sticky stage on screen while the reveal runs.
       const limit = start + travel() * 0.99;
