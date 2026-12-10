@@ -1,0 +1,213 @@
+/* Delhi Arbitration Weekend — accessibility widget and the page adjustments it controls */
+
+/* ---------- Widget ---------- */
+.a11y-root {
+  --a-ink: #26315E;
+  --a-brand: #3f518e;
+  --a-accent: #E58C66;
+  --a-soft: #F3F5FB;
+  --a-line: #D9DEEE;
+  --a-s: 1;
+  position: fixed; right: 20px; bottom: 20px; z-index: 2147483000;
+  font: 500 15px/1.4 "Manrope", system-ui, sans-serif;
+  letter-spacing: 0; text-align: left; color: var(--a-ink);
+}
+.a11y-root *, .a11y-root *::before, .a11y-root *::after { box-sizing: border-box; }
+.a11y-root.a11y-big { --a-s: 1.2; font-size: 18px; }
+.a11y-sr { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.a11y-fab {
+  display: grid; place-items: center;
+  width: calc(58px * var(--a-s)); height: calc(58px * var(--a-s));
+  border: 3px solid #fff; border-radius: 50%; padding: 0; cursor: pointer;
+  background: var(--a-brand); color: #fff;
+  box-shadow: 0 10px 26px rgba(38, 49, 94, .32), 0 0 0 1px rgba(38, 49, 94, .15);
+  transition: transform .2s ease, background-color .2s ease;
+}
+.a11y-fab svg { width: 58%; height: 58%; }
+.a11y-fab:hover { transform: scale(1.06); background: var(--a-ink); }
+.a11y-root button:focus-visible, .a11y-root a:focus-visible { outline: 3px solid var(--a-accent); outline-offset: 2px; }
+.a11y-root.is-open .a11y-fab { transform: scale(.92); }
+
+.a11y-panel {
+  position: absolute; right: 0; bottom: calc(100% + 12px);
+  width: min(calc(390px * var(--a-s)), calc(100vw - 24px));
+  max-height: min(calc(100vh - 110px), 760px); max-height: min(calc(100dvh - 110px), 760px);
+  display: flex; flex-direction: column;
+  background: var(--a-soft); border-radius: 20px; overflow: hidden;
+  box-shadow: 0 24px 60px rgba(38, 49, 94, .35);
+  animation: a11y-in .22s ease-out;
+}
+.a11y-panel[hidden] { display: none; }
+@keyframes a11y-in { from { opacity: 0; transform: translateY(10px) scale(.98); } to { opacity: 1; transform: none; } }
+
+.a11y-head {
+  display: flex; align-items: center; gap: 12px;
+  padding: 14px 16px; background: var(--a-brand); color: #fff;
+}
+.a11y-head h2 { margin: 0; font: 700 calc(19px * var(--a-s))/1.2 "League Spartan", system-ui, sans-serif; color: #fff; letter-spacing: 0; }
+.a11y-kbd { margin: 2px 0 0; font-size: .85em; color: #dfe4f5; }
+.a11y-close {
+  flex: none; display: grid; place-items: center;
+  width: calc(42px * var(--a-s)); height: calc(42px * var(--a-s));
+  border-radius: 50%; border: 0; background: #fff; color: var(--a-brand); cursor: pointer; padding: 0;
+}
+.a11y-close svg { width: 55%; height: 55%; }
+
+.a11y-body { overflow-y: auto; overscroll-behavior: contain; padding: 14px; }
+.a11y-body[hidden] { display: none; }
+
+.a11y-statement-btn, .a11y-reset, .a11y-back {
+  width: 100%; display: flex; align-items: center; justify-content: center; gap: 10px;
+  padding: 12px 14px; border-radius: 12px; cursor: pointer;
+  font: 700 1em/1.2 "Manrope", system-ui, sans-serif; letter-spacing: 0;
+}
+.a11y-statement-btn { border: 0; background: var(--a-brand); color: #fff; margin-bottom: 12px; }
+.a11y-statement-btn:hover { background: var(--a-ink); }
+.a11y-reset { border: 2px solid var(--a-brand); background: #fff; color: var(--a-brand); margin-top: 12px; }
+.a11y-reset:hover { background: var(--a-brand); color: #fff; }
+.a11y-statement-btn svg, .a11y-reset svg, .a11y-back svg { width: 1.3em; height: 1.3em; flex: none; }
+
+.a11y-card { background: #fff; border-radius: 16px; padding: 12px; }
+.a11y-row { display: flex; align-items: center; gap: 12px; padding: 4px 4px 12px; }
+.a11y-row-ico svg { width: 1.6em; height: 1.6em; display: block; }
+.a11y-row-label { flex: 1; font-weight: 700; }
+.a11y-switch {
+  position: relative; width: 50px; height: 28px; flex: none; border-radius: 99px; border: 0; padding: 0;
+  background: #b9c0d6; cursor: pointer; transition: background-color .2s;
+}
+.a11y-switch span { position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; transition: transform .2s; }
+.a11y-switch.is-on { background: var(--a-brand); }
+.a11y-switch.is-on span { transform: translateX(22px); }
+
+.a11y-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.a11y-tile {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+  min-height: calc(96px * var(--a-s)); padding: 12px 8px; border-radius: 12px;
+  background: var(--a-soft); border: 2px solid transparent; color: var(--a-ink);
+  font: 600 .95em/1.25 "Manrope", system-ui, sans-serif; letter-spacing: 0; text-align: center;
+}
+button.a11y-tile { cursor: pointer; }
+button.a11y-tile:hover { border-color: var(--a-line); background: #eaeef8; }
+.a11y-tile.is-on { border-color: var(--a-brand); background: #e6eaf7; }
+.a11y-toggle.is-on::after {
+  content: "✓"; position: absolute; top: 6px; right: 8px; font-size: .8em; font-weight: 800; color: var(--a-brand);
+}
+.a11y-toggle { position: relative; }
+.a11y-tile-ico svg { width: calc(26px * var(--a-s)); height: calc(26px * var(--a-s)); display: block; }
+.a11y-stepper { display: flex; align-items: center; gap: 8px; }
+.a11y-stepper button {
+  display: grid; place-items: center; width: calc(32px * var(--a-s)); height: calc(32px * var(--a-s));
+  border-radius: 50%; border: 0; padding: 0; background: var(--a-ink); color: #fff; cursor: pointer;
+}
+.a11y-stepper button svg { width: 60%; height: 60%; }
+.a11y-stepper button:disabled { opacity: .3; cursor: not-allowed; }
+.a11y-stepper output { min-width: 3.4em; text-align: center; font-weight: 700; }
+
+.a11y-back { justify-content: flex-start; border: 0; background: none; color: var(--a-brand); padding: 4px 0 10px; width: auto; }
+.a11y-statement { background: #fff; }
+.a11y-statement h3 { margin: 4px 0 10px; font: 700 1.25em/1.2 "League Spartan", system-ui, sans-serif; color: var(--a-ink); }
+.a11y-statement h4 { margin: 16px 0 6px; font: 700 1em/1.3 "Manrope", system-ui, sans-serif; color: var(--a-ink); }
+.a11y-statement p, .a11y-statement li { margin: 0 0 10px; color: #3E4E86; font-size: .95em; }
+.a11y-statement ul { padding-left: 1.2em; margin: 0 0 10px; }
+.a11y-statement a { color: var(--a-brand); font-weight: 700; }
+
+@media (max-width: 560px) {
+  .a11y-root { right: 12px; bottom: 12px; }
+  .a11y-fab { width: calc(50px * var(--a-s)); height: calc(50px * var(--a-s)); }
+  .a11y-panel { position: fixed; right: 8px; left: 8px; bottom: calc(74px * var(--a-s)); width: auto; max-height: calc(100dvh - 100px * var(--a-s)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .a11y-panel { animation: none; }
+  .a11y-fab, .a11y-switch, .a11y-switch span { transition: none; }
+}
+
+/* Reading mask and magnifier */
+.a11y-mask { position: fixed; left: 0; right: 0; z-index: 2147482000; background: rgba(15, 20, 40, .62); pointer-events: none; }
+.a11y-mask-top { top: 0; }
+.a11y-mask-bottom { bottom: 0; }
+.a11y-lens {
+  position: fixed; top: 0; left: 0; z-index: 2147482500; pointer-events: none;
+  max-width: min(520px, calc(100vw - 16px)); padding: 12px 16px; border-radius: 12px;
+  background: #111; color: #fff; border: 2px solid #ffd34d;
+  font: 600 26px/1.35 "Manrope", system-ui, sans-serif; letter-spacing: 0; text-align: left;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, .35);
+}
+.a11y-lens[hidden] { display: none; }
+
+/* ---------- Page adjustments ---------- */
+
+/* Content scaling: zoom the content regions, leave the fixed header and widget at their size. */
+html.a11y-zoomed main, html.a11y-zoomed .site-footer { zoom: var(--a11y-zoom); }
+
+
+/* Readable font */
+html.a11y-readable body *:not(.a11y-ui):not(.a11y-ui *) {
+  font-family: Verdana, "Atkinson Hyperlegible", Tahoma, Arial, sans-serif !important;
+  font-style: normal !important;
+}
+
+/* Text alignment */
+html.a11y-align-left body *:not(.a11y-ui):not(.a11y-ui *) { text-align: left !important; }
+html.a11y-align-center body *:not(.a11y-ui):not(.a11y-ui *) { text-align: center !important; }
+html.a11y-align-right body *:not(.a11y-ui):not(.a11y-ui *) { text-align: right !important; }
+
+/* Highlight links and titles */
+html.a11y-links body a:not(.a11y-ui a) {
+  outline: 2px solid #E58C66 !important; outline-offset: 2px;
+  text-decoration: underline !important; text-underline-offset: 3px;
+  background-color: #FFF3C4 !important; color: #1b2550 !important;
+}
+html.a11y-titles body :is(h1, h2, h3, h4, h5, h6):not(.a11y-ui *) {
+  outline: 2px dashed #5569A7 !important; outline-offset: 4px;
+  background-color: rgba(207, 213, 234, .35) !important;
+}
+
+/* Hide images (keeps layout so nothing jumps) */
+html.a11y-hide-images body :is(img, picture, video, iframe, .v-frame):not(.a11y-ui *):not(.brand img):not(.foot-logo img) { visibility: hidden !important; }
+html.a11y-hide-images body .ph { background: #CFD5EA !important; }
+
+/* Stop animations */
+html.a11y-still { scroll-behavior: auto !important; }
+html.a11y-still *:not(.a11y-ui *), html.a11y-still *::before, html.a11y-still *::after {
+  animation: none !important; transition: none !important;
+}
+html.a11y-still.js .reveal { opacity: 1 !important; transform: none !important; }
+html.a11y-still .skyline-birds { display: none !important; }
+
+/* High contrast: dark background, white text, yellow links; photos stay visible. */
+html.a11y-contrast { color-scheme: dark; }
+html.a11y-contrast body,
+html.a11y-contrast body *:not(.a11y-ui):not(.a11y-ui *):not(img):not(svg):not(svg *):not(video):not(iframe) {
+  background-color: #000 !important;
+  background-image: none !important;
+  color: #fff !important;
+  border-color: #fff !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+}
+html.a11y-contrast body *:not(.a11y-ui *)::before,
+html.a11y-contrast body *:not(.a11y-ui *)::after { background-image: none !important; box-shadow: none !important; }
+html.a11y-contrast body a:not(.a11y-ui a) { color: #FFE14D !important; text-decoration: underline !important; }
+html.a11y-contrast body :is(button, .btn, [role="tab"], .chip):not(.a11y-ui *) {
+  border: 2px solid #FFE14D !important; color: #FFE14D !important;
+}
+html.a11y-contrast body :is(button, .btn, [role="tab"])[aria-selected="true"]:not(.a11y-ui *),
+html.a11y-contrast body .is-active:not(.a11y-ui *) { background-color: #FFE14D !important; color: #000 !important; }
+html.a11y-contrast body svg:not(.a11y-ui svg) { color: #fff !important; background-color: transparent !important; }
+html .site-header .nav a { white-space: nowrap; }
+html.a11y-contrast body :is(.skyline-hill, .foot-wave, .ps-hills, .foot-distant) path { fill: #222 !important; }
+html.a11y-contrast body :is(img, video) { opacity: 1 !important; }
+html.a11y-contrast body .site-header { border-bottom: 2px solid #fff !important; }
+html.a11y-contrast :focus-visible { outline: 3px solid #FFE14D !important; outline-offset: 2px; }
+
+/* Larger text or scale: let long words wrap and give the footer room. */
+html.a11y-large body :is(p, li, a, h1, h2, h3, h4, h5, h6, span, dd, dt, td, th, figcaption, label, time):not(.a11y-ui *) { overflow-wrap: break-word; }
+html.a11y-large .site-footer :is(a, span, li) { overflow-wrap: anywhere; }
+html.a11y-large .foot-links-2 { grid-template-columns: minmax(0, 1fr) !important; }
+html.a11y-large .foot-home .foot-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)) !important; gap: 28px 0; }
+html.a11y-large body :is(.btn, button, .chip, .pill):not(.a11y-ui *):not([role="tab"]) { white-space: normal !important; max-width: 100%; height: auto; min-height: 0; text-align: center; }
+html.a11y-contrast body :is(span, i):empty:not(.a11y-ui *) { background-color: #fff !important; }
+/* With animations stopped the hero shows its final state only (the opener repeats the same details). */
+html.a11y-still #hero .hero-intro { display: none !important; }
+html.a11y-still #hero .hero-copy { padding-top: calc(var(--header-h) + 32px); }

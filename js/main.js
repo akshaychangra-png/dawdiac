@@ -2,7 +2,7 @@
 (() => {
   const doc = document.documentElement;
   doc.classList.add('js');
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches || doc.classList.contains('a11y-still');
 
   /* Header: solid background once the page scrolls */
   const header = document.querySelector('.site-header');
