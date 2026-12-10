@@ -805,7 +805,8 @@ p { margin: 0 0 14px; }
 .hero-atmosphere {
   position: absolute;
   inset: auto 0 0;
-  height: clamp(88px, 20svh, 185px);
+  /* Tall enough for the full image width, so the minaret tops are never cropped. */
+  height: max(88px, min(calc(100vw * 263 / 1600), 30svh));
   pointer-events: none;
   background: radial-gradient(ellipse at 50% 100%, #f9e3d5aa, transparent 70%);
 }
@@ -1053,3 +1054,5 @@ p { margin: 0 0 14px; }
 @media (max-width: 760px) {
   html.hero-holding, html.hero-holding body { overflow: hidden; overscroll-behavior: none; }
 }
+/* First paint matches the first animation frame (branches and foreground still hidden). */
+.hero-story .hero-stage { --landscape-in: 0; }
