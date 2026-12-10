@@ -1050,9 +1050,14 @@ p { margin: 0 0 14px; }
   .header-cta { padding-inline: 14px; font-size: 13px; }
   .brand img { height: 46px; }
 }
-/* Phones: the page stays on the hero until its intro has played. */
+/* Phones: the page stays on the hero until its intro has played. touch-action stops the
+   browser from panning at all, wherever the thumb starts; taps and links still work. */
 @media (max-width: 760px) {
-  html.hero-holding, html.hero-holding body { overflow: hidden; overscroll-behavior: none; }
+  html.hero-lock, html.hero-lock body { overflow: hidden; overscroll-behavior: none; touch-action: none; }
+  html.hero-lock :is(.a11y-ui, .nav) { touch-action: auto; }
 }
+/* Fonts not ready yet: hold the hero opener invisible with its entrance paused. */
+html.fonts-pending #hero :is(.hero-intro, .hero-copy) { visibility: hidden; }
+html.fonts-pending #hero :is(.hero-intro, .hero-copy) * { animation-play-state: paused !important; }
 /* First paint matches the first animation frame (branches and foreground still hidden). */
 .hero-story .hero-stage { --landscape-in: 0; }

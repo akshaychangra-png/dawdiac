@@ -126,7 +126,7 @@
         set(monument, '--rise-y', `${92 * (1 - reveal)}px`);
       });
 
-      doc.classList.toggle('hero-holding', startedAt !== undefined && !complete && !followAnchor && !pinned());
+      lock();
       next.hidden = startedAt !== undefined && !complete;
       next.setAttribute('aria-label', complete ? 'Continue to event details' : 'Reveal the Delhi skyline');
       frame = startedAt !== undefined && !complete ? requestAnimationFrame(paint) : 0;
@@ -160,6 +160,10 @@
     // On phones the stage is not sticky (it scrolls with the page), so the reveal
     // starts on the first scroll but never holds or snaps the page back.
     const pinned = () => getComputedStyle(stage).position === 'sticky' && travel() > 8;
+    // Phones: block page panning from load until the intro has played.
+    function lock() {
+      doc.classList.toggle('hero-lock', !complete && !followAnchor && !shortLandscape.matches && !pinned() && window.scrollY <= 10);
+    }
     const holdForReveal = () => {
       if (complete || shortLandscape.matches) return false;
       if (!pinned()) {
@@ -189,8 +193,8 @@
       const dy = touchStartY - event.touches[0].clientY;
       if (!pinned()) {
         // Cancel from the very first move so the browser never starts a scroll it has to undo.
-        if (!complete && !shortLandscape.matches && !followAnchor && window.scrollY <= 10 && dy >= 0) {
-          event.preventDefault();
+        if (!complete && !shortLandscape.matches && !followAnchor && window.scrollY <= 10) {
+          if (event.cancelable) event.preventDefault();
           if (dy > 6) holdForReveal();
         }
         return;
@@ -230,7 +234,7 @@
     });
     document.addEventListener('click', (event) => {
       const link = event.target.closest('a[href^="#"]');
-      if (link) { followAnchor = true; doc.classList.remove('hero-holding'); }
+      if (link) { followAnchor = true; doc.classList.remove('hero-lock'); }
     });
     window.addEventListener('scroll', onHeroScroll, { passive: true });
     window.addEventListener('resize', queue);
