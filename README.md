@@ -1,1 +1,48 @@
-IyBEZWxoaSBBcmJpdHJhdGlvbiBXZWVrZW5kIDIwMjcg4oCUIHdlYnNpdGUKClN0YXRpYyBzaXRlLCBubyBidWlsZCBzdGVwLiBCcmFuZCBjb2xvdXJzLCB0eXBlIGFuZCBjb3B5IGZvbGxvdyB0aGUgREFXIDIwMjcgZGVzaWduIHN5c3RlbSAoMDFfZGVzaWduX3N5c3RlbSBpbiB0aGUgY2xpZW50IGZpbGVzKS4KCiMjIFN0cnVjdHVyZQoKICAgIGluZGV4Lmh0bWwgICAgICAgICAgICAgICAgICBIb21lIHBhZ2UKICAgIG9yZ2FuaXNpbmctY29tbWl0dGVlLmh0bWwgICBPcmdhbmlzaW5nIENvbW1pdHRlZSBwYWdlCiAgICBjc3Mvc3R5bGUuY3NzICAgICAgICAgICAgICAgQWxsIGxheW91dCwgY29tcG9uZW50cyBhbmQgYW5pbWF0aW9uCiAgICBjc3MvZm9udHMuY3NzICAgICAgICAgICAgICAgQGZvbnQtZmFjZSBydWxlcyBmb3IgdGhlIHNlbGYtaG9zdGVkIGZvbnRzCiAgICBqcy9tYWluLmpzICAgICAgICAgICAgICAgICAgSGVhZGVyLCBtb2JpbGUgbWVudSwgc2Nyb2xsIHJldmVhbCwgY291bnRkb3duLCBnYWxsZXJ5CiAgICBmb250cy8gICAgICAgICAgICAgICAgICAgICAgTGVhZ3VlIFNwYXJ0YW4sIENvcm1vcmFudCBHYXJhbW9uZCwgTWFucm9wZSAod29mZjIsIFNJTCBPRkwpCiAgICBpbWFnZXMvYnJhbmQvICAgICAgICAgICAgICAgREFXLCBESUFDIGFuZCBIaWdoIENvdXJ0IGxvZ29zLCByZWdpc3RyYXRpb24gUVIKICAgIGltYWdlcy9pbGx1c3RyYXRpb25zLyAgICAgICBCaXJkLCBsYW5kc2NhcGUgc3RyaXAsIGZvb3RlciBoaWxscywgRGVsaGkgcGFub3JhbWEKICAgIGltYWdlcy9tb251bWVudHMvICAgICAgICAgICBSZWQgRm9ydCwgSW5kaWEgR2F0ZSwgSmFudGFyIE1hbnRhciwgU3VwcmVtZSBDb3VydCBhbmQgb3RoZXJzCiAgICBpbWFnZXMvdHJlZXMvICAgICAgICAgICAgICAgVGhlIGZsYXQtY29sb3VyIHRyZWVzCiAgICBpbWFnZXMvcGhvdG9zLyAgICAgICAgICAgICAgTW9tZW50cyBmcm9tIERBVyAyMDIzCiAgICBpbWFnZXMvdmVudWUvICAgICAgICAgICAgICAgUyBCbG9jayBhbmQgRElBQyBwaG90b2dyYXBocwoKIyMgUnVuIGxvY2FsbHkKCk9uIG1hY09TLCBkb3VibGUtY2xpY2sgYHN0YXJ0LXByZXZpZXcuY29tbWFuZGAgaW4gRmluZGVyLiBZb3UgY2FuIGFsc28gcnVuCmAuL3N0YXJ0LXByZXZpZXcuY29tbWFuZGAgZnJvbSB0aGlzIGRpcmVjdG9yeSBpbiBUZXJtaW5hbC4gVGhlIGxhdW5jaGVyIHVzZXMKUHl0aG9uIDMgdG8gc2VydmUgdGhlIHByb2plY3QgYXQgaHR0cDovLzEyNy4wLjAuMTo4NzY3Ly4KCktlZXAgdGhlIHNlcnZlciB3aW5kb3cgb3BlbiB3aGlsZSByZXZpZXdpbmcuIFJlZnJlc2ggdGhlIHNhbWUgYnJvd3NlciB0YWIKYWZ0ZXIgZWRpdHMuIFByZXNzIENvbnRyb2wtQyBpbiB0aGUgc2VydmVyIHdpbmRvdyB0byBzdG9wIGl0LgoKIyMgSGVybwoKVGhlIGZpcnN0IGRvd253YXJkIHNjcm9sbCBzdGFydHMgb25lIHRpbWVkCnNlcXVlbmNlOiB0aGUgbGFuZG1hcmtzIHJpc2UsIHRoZW4gdGhlIHRpdGxlLCBkZXNjcmlwdGlvbiBhbmQgYnV0dG9ucyBhcHBlYXIuClRoZSBzZXZlbiBsYW5kbWFya3MgcmlzZSB3aGlsZSB0cmF2ZWxpbmcgb24gdHdvIHJlcGVhdGluZyBsYXllcnMgaW4gb3Bwb3NpdGUKZGlyZWN0aW9ucywgdGhlbiBjb250aW51ZSBsb29waW5nLiBUaGUgb3BlbmluZyBhcnJvdyBjYW4gYWxzbyBzdGFydCB0aGUgc2VxdWVuY2UuIFRoZSBmaW5hbCBhcnJvdyBjb250aW51ZXMgdG8KZXZlbnQgZGV0YWlscy4gVXNlcnMgd2hvIHByZWZlciByZWR1Y2VkIG1vdGlvbiByZWNlaXZlIGEgc3RhdGljIGxheW91dC4KCkVkaXQgdGhlIG1vbnVtZW50IHBvc2l0aW9uIGFuZCB3aWR0aCBpbiBpbmRleC5odG1sIHdpdGggdGhlIGAtLXhgLCBgLS15YCBhbmQKYC0td2AgcHJvcGVydGllcy4gVGhlIGNvcnJlc3BvbmRpbmcgYC0tbXhgLCBgLS1teWAgYW5kIGAtLW13YCBwcm9wZXJ0aWVzCnNldCB0aGUgbW9iaWxlIGNvbXBvc2l0aW9uLiBBbGwgcG9zaXRpb25zIGFyZSByZWxhdGl2ZSB0byB0aGUgc2t5bGluZS4KCiMjIExvZ28KClRoZSBoZWFkZXIgYW5kIGZvb3RlciB1c2UgdGhlIG9yaWdpbmFsIGdvbGQgREFXIGxvZ28gKGltYWdlcy9icmFuZC9kYXctbG9nby1nb2xkLndlYnApLgoKIyMgUGxhY2Vob2xkZXJzCgpUZXh0IGluIFtzcXVhcmUgYnJhY2tldHNdIGlzIGF3YWl0aW5nIHRoZSBDb21taXR0ZWUncyBjb3B5LiBRdW90YXRpb25zIHRhZ2dlZCAiU2FtcGxlIHRleHQiIGFyZSBub3QgdGhlIHNwZWFrZXJzJyBvd24gd29yZHMuClRoZSByZWdpc3RyYXRpb24gYnV0dG9uIHBvaW50cyB0byAjcmVnaXN0ZXIgdW50aWwgdGhlIGZvcm0gbGluayBpcyBzdXBwbGllZC4K
+# Delhi Arbitration Weekend 2027 — website
+
+Static site, no build step. Brand colours, type and copy follow the DAW 2027 design system (01_design_system in the client files).
+
+## Structure
+
+    index.html                  Home page
+    organising-committee.html   Organising Committee page
+    css/style.css               All layout, components and animation
+    css/fonts.css               @font-face rules for the self-hosted fonts
+    js/main.js                  Header, mobile menu, scroll reveal, countdown, gallery
+    fonts/                      League Spartan, Cormorant Garamond, Manrope (woff2, SIL OFL)
+    images/brand/               DAW, DIAC and High Court logos, registration QR
+    images/illustrations/       Bird, landscape strip, footer hills, Delhi panorama
+    images/monuments/           Red Fort, India Gate, Jantar Mantar, Supreme Court and others
+    images/trees/               The flat-colour trees
+    images/photos/              Moments from DAW 2023
+    images/venue/               S Block and DIAC photographs
+
+## Run locally
+
+On macOS, double-click `start-preview.command` in Finder. You can also run
+`./start-preview.command` from this directory in Terminal. The launcher uses
+Python 3 to serve the project at http://127.0.0.1:8767/.
+
+Keep the server window open while reviewing. Refresh the same browser tab
+after edits. Press Control-C in the server window to stop it.
+
+## Hero
+
+The first downward scroll starts one timed
+sequence: the landmarks rise, then the title, description and buttons appear.
+The seven landmarks rise while traveling on two repeating layers in opposite
+directions, then continue looping. The opening arrow can also start the sequence. The final arrow continues to
+event details. Users who prefer reduced motion receive a static layout.
+
+Edit the monument position and width in index.html with the `--x`, `--y` and
+`--w` properties. The corresponding `--mx`, `--my` and `--mw` properties
+set the mobile composition. All positions are relative to the skyline.
+
+## Logo
+
+The header and footer use the original gold DAW logo (images/brand/daw-logo-gold.webp).
+
+## Placeholders
+
+Text in [square brackets] is awaiting the Committee's copy. Quotations tagged "Sample text" are not the speakers' own words.
+The registration button points to #register until the form link is supplied.
