@@ -204,7 +204,7 @@
     const from = window.scrollY;
     const distance = target - from;
     if (distance < 40) return;
-    const duration = Math.min(2200, 1300 + distance * 0.6);
+    const duration = Math.min(1300, 700 + distance * 0.35);
     const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
     const prev = doc.style.scrollBehavior;
     doc.style.scrollBehavior = 'auto';
@@ -217,7 +217,7 @@
       else doc.style.scrollBehavior = prev;
     };
     requestAnimationFrame(step);
-  }, 2300);
+  }, 900);
 })();
 
 /* Footer sky: start from the background colour of whatever sits just above it, so there is no visible band. */
@@ -229,7 +229,7 @@
   const above = foot.previousElementSibling;
   let colour = '';
   let last = above && above.lastElementChild;
-  while (last && /fixed|absolute/.test(getComputedStyle(last).position)) last = last.previousElementSibling;
+  while (last && (/fixed|absolute/.test(getComputedStyle(last).position) || getComputedStyle(last).display === 'none')) last = last.previousElementSibling;
   [above, last].forEach((el) => {
     if (!el) return;
     const bg = getComputedStyle(el).backgroundColor;

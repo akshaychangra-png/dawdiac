@@ -106,11 +106,62 @@
   };
   docType.addEventListener('change', syncDocument);
 
-  // Digits only where the API expects numbers.
-  ['mobile_no'].forEach((id) => $(id).addEventListener('input', (e) => { e.target.value = e.target.value.replace(/\D/g, ''); }));
+  /* ---------- Typing filters: drop characters a field can never contain ---------- */
+  const FILTERS = {
+    first_name: /[^\p{L} .'’-]/gu,
+    surname: /[^\p{L} .'’-]/gu,
+    nick_name: /[^\p{L} .'’-]/gu,
+    present_city: /[^\p{L} .'’-]/gu,
+    permanent_city: /[^\p{L} .'’-]/gu,
+    designation: /[^\p{L} .,'’&()\/-]/gu,
+    mobile_no: /\D/g,
+    telephone: /[^\d +()-]/g,
+    present_pincode: /[^\d]/g,
+    permanent_pincode: /[^\d]/g,
+    enrollment_no: /[^A-Za-z0-9\/ .-]/g,
+  };
+  Object.entries(FILTERS).forEach(([id, re]) => {
+    const el = $(id);
+    if (!el) return;
+    el.addEventListener('input', () => {
+      const clean = el.value.replace(re, '').replace(/ {2,}/g, ' ');
+      if (clean !== el.value) {
+        const pos = Math.max(0, el.selectionStart - (el.value.length - clean.length));
+        el.value = clean;
+        try { el.setSelectionRange(pos, pos); } catch (e) { /* some inputs do not support selection */ }
+        const why = id === 'mobile_no' || /pincode/.test(id) ? 'Digits only, please.' : (id === 'telephone' ? 'Digits, spaces, + ( ) and - only.' : (id === 'enrollment_no' ? 'Letters, digits, / . and - only.' : 'Letters only, please. Numbers and symbols are not allowed.'));
+        setTimeout(() => setErr(el, why)); // after the field's own re-check
+      }
+    });
+  });
 
-  // Date of birth: no future dates.
-  $('dob').max = new Date().toISOString().slice(0, 10);
+  /* ---------- Date of birth: day, month and year lists in a sensible age range ---------- */
+  const MIN_AGE = 16; // youngest delegate (students)
+  const MAX_AGE = 99; // nothing 100 or more years back
+  const today = new Date();
+  const thisYear = today.getFullYear();
+  const latest = new Date(Date.UTC(thisYear - MIN_AGE, today.getMonth(), today.getDate()));
+  const earliest = new Date(Date.UTC(thisYear - MAX_AGE - 1, today.getMonth(), today.getDate() + 1));
+  const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  const dd = $('dob_day'); const dm = $('dob_month'); const dy = $('dob_year');
+  for (let y = thisYear - MIN_AGE; y >= thisYear - MAX_AGE - 1; y--) dy.insertAdjacentHTML('beforeend', `<option value="${y}">${y}</option>`);
+  MONTHS.forEach((m, i) => dm.insertAdjacentHTML('beforeend', `<option value="${String(i + 1).padStart(2, '0')}">${m}</option>`));
+  const fillDays = () => {
+    const keep = dd.value;
+    const n = dy.value && dm.value ? new Date(Date.UTC(+dy.value, +dm.value, 0)).getUTCDate() : 31;
+    dd.innerHTML = '<option value="">Day</option>' + Array.from({ length: n }, (_, i) => `<option value="${String(i + 1).padStart(2, '0')}">${i + 1}</option>`).join('');
+    if (keep && +keep <= n) dd.value = keep;
+  };
+  fillDays();
+  $('dob-hint').textContent = `You must be between ${MIN_AGE} and ${MAX_AGE} years old.`;
+  const syncDob = () => {
+    $('dob').value = dd.value && dm.value && dy.value ? `${dy.value}-${dm.value}-${dd.value}` : '';
+  };
+  [dy, dm].forEach((el) => el.addEventListener('change', fillDays));
+  [dd, dm, dy].forEach((el) => el.addEventListener('change', () => {
+    syncDob();
+    if (dd.value && dm.value && dy.value) check($('dob'));
+  }));
 
   /* ---------- Photo preview ---------- */
   const photo = $('profile_photo');
@@ -145,6 +196,7 @@
     const box = $(`${el.id}-err`);
     if (box) box.textContent = msg;
     if (msg) el.setAttribute('aria-invalid', 'true'); else el.removeAttribute('aria-invalid');
+    if (el.id === 'dob') [dd, dm, dy].forEach((s) => (msg ? s.setAttribute('aria-invalid', 'true') : s.removeAttribute('aria-invalid')));
     if (box) {
       const ids = new Set((el.getAttribute('aria-describedby') || '').split(' ').filter(Boolean));
       if (msg) ids.add(box.id); else ids.delete(box.id);
@@ -156,8 +208,63 @@
     if (!/^\d{4}-\d{2}-\d{2}$/.test(v)) return false;
     const [y, m, day] = v.split('-').map(Number);
     const d = new Date(Date.UTC(y, m - 1, day));
-    return d.getUTCFullYear() === y && d.getUTCMonth() === m - 1 && d.getUTCDate() === day && d <= new Date() && y >= 1900;
+    return d.getUTCFullYear() === y && d.getUTCMonth() === m - 1 && d.getUTCDate() === day && d <= latest && d >= earliest;
   };
+
+  const NAME = /^\p{L}+(?:[ .'’-]+\p{L}+)*\.?$/u;
+  const TEXTISH = /^[\p{L}\d .,'’&()\/-]+$/u;
+  const ADDRESS = /^[\p{L}\d .,'’&()\/#:;-]+$/u;
+  const letters = (v) => (v.match(/\p{L}/gu) || []).length;
+  function rule(id, v) {
+    switch (id) {
+      case 'first_name':
+      case 'surname':
+        if (!NAME.test(v)) return 'Please use letters only. Spaces, full stops, hyphens and apostrophes are fine.';
+        return v.length < 2 && id === 'surname' ? 'Please enter your full surname.' : (v.length > 50 ? 'Please keep this under 50 characters.' : '');
+      case 'nick_name':
+        return NAME.test(v) ? (v.length > 40 ? 'Please keep this under 40 characters.' : '') : 'Please use letters only for the name on your badge.';
+      case 'dob':
+        return validDate(v) ? '' : `Please choose a real date. You must be between ${MIN_AGE} and ${MAX_AGE} years old.`;
+      case 'designation':
+        if (!/^[\p{L} .,'’&()\/-]+$/u.test(v)) return 'Please use letters only, without numbers.';
+        return letters(v) < 2 ? 'Please enter your designation, for example Advocate.' : '';
+      case 'organization':
+      case 'empanelled_with':
+        if (!TEXTISH.test(v)) return 'Please use letters, numbers and simple punctuation only (. , & ( ) / -).';
+        return letters(v) < 2 ? 'Please enter the full name.' : '';
+      case 'enrollment_no':
+        if (!/^[A-Za-z0-9][A-Za-z0-9\/ .-]{2,29}$/.test(v)) return 'Please enter your enrolment number as it appears on your Bar card, for example D/1234/2015.';
+        return /\d/.test(v) ? '' : 'An enrolment number contains at least one digit.';
+      case 'email_address':
+        if (v.length > 120) return 'Please keep your email address under 120 characters.';
+        return /^[A-Za-z0-9](?:[A-Za-z0-9._%+-]{0,62}[A-Za-z0-9])?@(?:[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?\.)+[A-Za-z]{2,}$/.test(v) && !/\.\./.test(v)
+          ? '' : 'Please enter a valid email address, like name@example.com.';
+      case 're_enter_email':
+        return v.toLowerCase() === $('email_address').value.trim().toLowerCase() ? '' : 'The two email addresses do not match.';
+      case 'mobile_no':
+        if ($('mobile_no_country_code').value === INDIA) return /^[6-9]\d{9}$/.test(v) ? '' : 'Please enter a 10-digit Indian mobile number starting with 6, 7, 8 or 9.';
+        return /^\d{6,15}$/.test(v) && !/^0+$/.test(v) ? '' : 'Please enter a mobile number of 6 to 15 digits, without the country code.';
+      case 'telephone': {
+        const digits = v.replace(/\D/g, '');
+        return /^\+?[\d ()-]+$/.test(v) && digits.length >= 6 && digits.length <= 15 ? '' : 'Please enter a telephone number of 6 to 15 digits, with the area code.';
+      }
+      case 'present_city':
+      case 'permanent_city':
+        return NAME.test(v) && v.length >= 2 ? '' : 'Please enter a city name using letters only.';
+      case 'present_pincode':
+      case 'permanent_pincode': {
+        const india = $(id.replace('pincode', 'country')).value === INDIA;
+        if (india) return /^[1-9]\d{5}$/.test(v) ? '' : 'Please enter a 6-digit Indian PIN code.';
+        return /^\d{3,10}$/.test(v) ? '' : 'Please enter a postal code of 3 to 10 digits.';
+      }
+      case 'present_address':
+      case 'permanent_address':
+        if (!ADDRESS.test(v)) return 'Please use letters, numbers and simple punctuation only (. , / # - ( ) : ;).';
+        return v.length >= 10 && letters(v) >= 3 ? '' : 'Please enter your full address: house or building, street and area.';
+      default:
+        return '';
+    }
+  }
 
   function check(el) {
     if (el.disabled) { setErr(el, ''); return true; }
@@ -166,18 +273,12 @@
     if (el.type === 'file') msg = fileError(el);
     else if (el.required && !v) msg = el.dataset.msg || (el.tagName === 'SELECT' ? `Please choose your ${labelOf(el)}.` : `Please enter your ${labelOf(el)}.`);
     else if (!v) msg = '';
-    else if (['first_name', 'surname'].includes(el.id)) msg = /^[\p{L} .'’-]+$/u.test(v) ? '' : 'Please use letters only.';
-    else if (el.id === 'dob') msg = validDate(v) ? '' : 'Please enter a valid date of birth.';
-    else if (el.id === 'email_address') msg = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) ? '' : 'Please enter a valid email address, like name@example.com.';
-    else if (el.id === 're_enter_email') msg = v.toLowerCase() === $('email_address').value.trim().toLowerCase() ? '' : 'The two email addresses do not match.';
-    else if (el.id === 'mobile_no') msg = $('mobile_no_country_code').value === INDIA ? (/^[6-9]\d{9}$/.test(v) ? '' : 'Please enter a 10-digit Indian mobile number.') : (/^\d{6,15}$/.test(v) ? '' : 'Please enter a valid mobile number, digits only.');
-    else if (el.id === 'telephone') msg = /^[0-9 +()-]{6,20}$/.test(v) ? '' : 'Please enter a valid telephone number.';
-    else if (/_pincode$/.test(el.id)) msg = /^\d{3,10}$/.test(v) ? '' : 'Please enter a numeric PIN or postal code.';
+    else msg = rule(el.id, v);
     if (!msg && el.id === 'mobile_no_country_code' && $('mobile_no').value && !v) msg = 'Please choose a country code.';
     setErr(el, msg);
     return !msg;
   }
-  const fields = () => [...form.querySelectorAll('input:not([type=radio]):not([type=checkbox]), select, textarea')];
+  const fields = (root = form) => [...root.querySelectorAll('input:not([type=radio]):not([type=checkbox]), select:not(.dob select), textarea')];
 
   fields().forEach((el) => {
     el.addEventListener('blur', () => { if (el.value || el.getAttribute('aria-invalid')) check(el); });
@@ -203,18 +304,82 @@
     });
   });
 
+
+  /* ---------- Steps: one section at a time, Back / Next, and a clickable step bar ---------- */
+  const panes = [...form.querySelectorAll('.step')];
+  const stepBtns = [...form.querySelectorAll('.step-btn')];
+  const backBtn = form.querySelector('.step-back');
+  const nextBtn = form.querySelector('.step-next');
+  const submitBtn = form.querySelector('.step-submit');
+  const stepCount = form.querySelector('.step-count');
+  let current = 0;
+  let reached = 0;
+  const stepValid = (i) => {
+    const bad = fields(panes[i]).filter((el) => !check(el));
+    return bad;
+  };
+  const scrollToForm = () => {
+    const header = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-h')) || 84;
+    const top = form.getBoundingClientRect().top + window.scrollY - header - 16;
+    if (window.scrollY > top + 4 || form.getBoundingClientRect().top < header) window.scrollTo({ top, behavior: smooth() });
+  };
+  function showStep(i, focus = true) {
+    current = i;
+    reached = Math.max(reached, i);
+    panes.forEach((p, n) => { p.hidden = n !== i; });
+    stepBtns.forEach((b, n) => {
+      b.classList.toggle('is-current', n === i);
+      b.classList.toggle('is-done', n < reached || (n < i));
+      b.disabled = n > reached;
+      if (n === i) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
+    });
+    backBtn.hidden = i === 0;
+    nextBtn.hidden = i === panes.length - 1;
+    submitBtn.hidden = i !== panes.length - 1;
+    stepCount.textContent = `Step ${i + 1} of ${panes.length}`;
+    $('step-status').textContent = `Step ${i + 1} of ${panes.length}: ${panes[i].querySelector('legend').textContent.replace(/^\d+/, '').trim()}`;
+    if (focus) {
+      scrollToForm();
+      const first = fields(panes[i]).find((el) => !el.disabled && el.type !== 'hidden') || panes[i].querySelector('select, input');
+      if (first) setTimeout(() => first.focus({ preventScroll: true }), 50);
+    }
+  }
+  const complain = (bad) => {
+    showAlert(`<strong>${bad.length === 1 ? 'One field needs' : `${bad.length} fields need`} your attention.</strong> Please check the highlighted ${bad.length === 1 ? 'field' : 'fields'} below.`);
+    const el = bad[0].id === 'dob' ? [dd, dm, dy].find((s) => !s.value) || dd : bad[0];
+    el.focus({ preventScroll: true });
+    el.closest('.f, .photo-field').scrollIntoView({ block: 'center', behavior: smooth() });
+  };
+  nextBtn.addEventListener('click', () => {
+    const bad = stepValid(current);
+    if (bad.length) { complain(bad); return; }
+    alertBox.hidden = true;
+    showStep(current + 1);
+  });
+  backBtn.addEventListener('click', () => { alertBox.hidden = true; showStep(current - 1); });
+  stepBtns.forEach((b, n) => b.addEventListener('click', () => {
+    if (n === current || n > reached) return;
+    if (n > current) {
+      for (let k = current; k < n; k++) { const bad = stepValid(k); if (bad.length) { showStep(k, false); complain(bad); return; } }
+    }
+    alertBox.hidden = true;
+    showStep(n);
+  }));
+  // Enter in a text field moves on rather than submitting half a form.
+  form.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && e.target.tagName === 'INPUT' && current < panes.length - 1) { e.preventDefault(); nextBtn.click(); }
+  });
+  showStep(0, false);
+
   /* ---------- Submit ---------- */
-  const btn = form.querySelector('[type=submit]');
+  const btn = form.querySelector('.step-submit');
   const label = btn.querySelector('.btn-label');
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
-    const bad = fields().filter((el) => !check(el));
-    if (bad.length) {
-      showAlert(`<strong>${bad.length === 1 ? 'One field needs' : `${bad.length} fields need`} your attention.</strong> Please check the highlighted ${bad.length === 1 ? 'field' : 'fields'} below.`);
-      bad[0].focus({ preventScroll: true });
-      bad[0].closest('.f, .photo-field').scrollIntoView({ block: 'center', behavior: smooth() });
-      return;
+    for (let k = 0; k < panes.length; k++) {
+      const bad = stepValid(k);
+      if (bad.length) { if (k !== current) showStep(k, false); complain(bad); return; }
     }
     alertBox.hidden = true;
 

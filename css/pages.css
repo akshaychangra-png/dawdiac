@@ -665,3 +665,80 @@ a.chip:hover { background: var(--peri-200); }
   .map-mobile-pin { display: block; position: absolute; left: 50%; top: 150px; z-index: 2; width: 26px; height: 35px; translate: -50% -100%; pointer-events: none; filter: drop-shadow(0 4px 6px rgba(38, 49, 94, .35)); }
   .map-mobile-pin svg { display: block; width: 100%; height: 100%; }
 }
+
+/* ---------- Registration: tighter spacing, steps, date of birth, aside list ---------- */
+.reg-band { padding-block: clamp(36px, 4vw, 56px); }
+.reg-form { padding: clamp(20px, 3vw, 36px); }
+.reg-form .step.fs { margin-bottom: 26px; padding-top: 0; background: none; }
+
+.steps { margin: 0 0 24px; }
+.steps ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); counter-reset: none; }
+.steps li { position: relative; min-width: 0; }
+.steps li + li::before {
+  content: ""; position: absolute; top: 19px; right: calc(50% + 24px); left: calc(-50% + 24px); height: 2px; border-radius: 2px; background: #dcd9f3;
+}
+.steps li:has(.is-done, .is-current) + li:has(.is-done, .is-current)::before { background: #4a5bb5; }
+.step-btn {
+  display: flex; flex-direction: column; align-items: center; gap: 8px; width: 100%; padding: 0 2px; border: 0; background: none;
+  font: 600 13px/1.25 var(--sans); color: #69759f; cursor: pointer; text-align: center;
+}
+.step-btn:disabled { cursor: default; }
+.step-n {
+  display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%;
+  background: #eeecfa; color: #4a5170; font: 700 16px/1 var(--display); border: 2px solid transparent;
+  transition: background-color .2s, color .2s, border-color .2s;
+}
+.step-btn.is-done .step-n { background: #e2e5f8; color: #4a5bb5; }
+.step-btn.is-done:not(:disabled):hover .step-n { border-color: #4a5bb5; }
+.step-btn.is-current { color: #1f2766; }
+.step-btn.is-current .step-n { background: #4a5bb5; color: #fff; box-shadow: 0 8px 18px -10px rgba(52, 66, 150, .9); }
+.step-btn:focus-visible { outline: none; }
+.step-btn:focus-visible .step-n { outline: 3px solid var(--apri-500); outline-offset: 3px; }
+
+.form-actions { align-items: center; border-top: 1px solid var(--peri-200); padding-top: 22px; }
+.form-actions .btn { gap: 10px; }
+.form-actions .btn svg { flex: none; width: 20px; height: 20px; }
+.step-count { margin-left: auto; font: 600 14px/1 var(--sans); color: #69759f; }
+.step-back:not([hidden]) + .step-count { margin-left: auto; }
+.form-actions .reg-cta { min-height: 54px; font-size: 17px; padding-inline: 28px 24px; }
+
+.dob { display: grid; grid-template-columns: 0.8fr 1.4fr 1fr; gap: 8px; }
+.hint:empty { display: none; }
+
+.reg-aside .reg-checks li { display: flex; align-items: flex-start; gap: 14px; padding-left: 0; line-height: 1.45; }
+.reg-aside .reg-checks li::before { position: static; translate: none; flex: none; width: 26px; height: 26px; margin: -1px 7px 0; background-size: 14px; }
+
+@media (max-width: 760px) {
+  .steps ol { gap: 0; }
+  .step-t { display: none; }
+  .steps li + li::before { right: calc(50% + 20px); left: calc(-50% + 20px); top: 17px; }
+  .step-n { width: 36px; height: 36px; font-size: 15px; }
+  .form-actions { display: grid; grid-template-columns: 1fr 1fr; }
+  .form-actions .step-count { grid-column: 1 / -1; grid-row: 1; margin: 0; text-align: center; }
+  .form-actions .btn { width: 100%; }
+  .form-actions .step-back[hidden] + .step-count + .step-next { grid-column: 1 / -1; }
+  .form-actions .step-submit { grid-column: 2; }
+}
+@media (prefers-reduced-motion: reduce) { .step-n { transition: none; } }
+@media (max-width: 760px) {
+  .dob { grid-template-columns: 0.9fr 1.5fr 1.15fr; gap: 6px; }
+  .reg-form .dob select { padding-inline: 10px 26px; background-position: right 8px center; font-size: 15px; }
+}
+
+/* ---------- Pages awaiting content: keep the hero, hide everything below it.
+   To bring a page back, remove data-coming-soon from its <main> and the .coming-soon line. ---------- */
+main[data-coming-soon] > :not(.page-hero) { display: none !important; }
+main[data-coming-soon] .page-lead { display: none; }
+.coming-soon {
+  display: inline-flex; align-items: center; gap: 12px; margin-top: 18px; padding: 12px 22px; border-radius: 999px;
+  background: rgba(255, 255, 255, .85); color: #1f2766; font: 700 clamp(18px, 1.8vw, 22px)/1.2 var(--display);
+  box-shadow: 0 12px 26px -18px rgba(52, 66, 150, .8);
+}
+.cs-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--apri-600); box-shadow: 0 0 0 5px rgba(229, 140, 102, .22); }
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.a11y-still) .cs-dot { animation: cs-pulse 2s ease-in-out infinite; }
+}
+@keyframes cs-pulse { 50% { box-shadow: 0 0 0 9px rgba(229, 140, 102, 0); } }
+main[data-coming-soon] .page-hero-copy > :not(.crumbs, .edition, h1, .coming-soon) { display: none; }
+main[data-coming-soon] + .site-footer .foot-landscape { height: clamp(124px, 22vw, 352px); }
+@media (max-width: 760px) { main[data-coming-soon] + .site-footer .foot-landscape { height: 128px; } }
