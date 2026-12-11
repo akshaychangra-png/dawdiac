@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Delhi Arbitration Weekend 2027</title>
-<meta name="claude:search" content="Website home page for Delhi Arbitration Weekend 2027, the fourth edition, held 25-28 February 2027 in New Delhi. A visitor reads about the weekend, its hosts, the four-day flow of sessions, speakers, past moments and how to register. It looks like a soft pastel illustrated poster with layered hills, Delhi monuments and trees in periwinkle and apricot. An event or conference landing page.">
+<meta name="claude:search" content="Website home page for Delhi Arbitration Weekend 2027, the fourth edition, held 25-28 February 2027 in New Delhi. A visitor reads about the weekend, its hosts, the four-day flow of sessions, speakers, past moments and how to register. The homepage opens with a wave of photographs from earlier DAW sessions above a soft Delhi skyline. An event or conference landing page.">
 <meta name="description" content="Delhi Arbitration Weekend 2027, the fourth edition. 25-28 February 2027, New Delhi. An initiative of the Delhi International Arbitration Centre, under the aegis of the High Court of Delhi.">
 <meta name="theme-color" content="#5569A7">
 <link rel="icon" type="image/svg+xml" href="images/brand/daw-mark-periwinkle.svg">
@@ -29,6 +29,7 @@
 <link rel="stylesheet" href="css/style.css?v=foot-1">
 <link rel="stylesheet" href="css/pages.css?v=22">
 <link rel="stylesheet" href="css/a11y.css?v=8">
+<link rel="stylesheet" href="css/photo-hero.css?v=17">
 <script src="js/a11y.js?v=4"></script>
 </head>
 <body class="home-page">
@@ -55,24 +56,31 @@
 
 <main id="main">
 <!-- ============ HERO ============ -->
-<section class="hero" id="hero" aria-labelledby="hero-title">
-<script>
-  /* Apply the hero's starting state before the first paint, so the later title never flashes. */
-  (function () {
-    var d = document.documentElement;
-    var still = matchMedia('(prefers-reduced-motion: reduce)').matches || d.classList.contains('a11y-still');
-    var shortLandscape = matchMedia('(max-height: 520px) and (orientation: landscape)').matches;
-    if (!still && !shortLandscape) document.getElementById('hero').classList.add('hero-story');
-  })();
-</script>
+<section class="hero photo-hero" id="hero" aria-labelledby="hero-title">
+  <details class="hero-options" hidden>
+    <summary aria-label="Choose hero version">
+      <span class="hero-option-label">V2</span>
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+    </summary>
+    <nav aria-label="Hero design versions">
+      <a href="?hero=1">Version 1</a>
+      <a href="?hero=2">Version 2</a>
+      <a href="?hero=3">Version 3</a>
+      <a href="?hero=4">Version 4</a>
+      <a href="?hero=5">Version 5</a>
+    </nav>
+  </details>
   <div class="hero-stage">
-    <div class="hero-atmosphere" aria-hidden="true">
-      <img src="images/illustrations/distant-delhi-skyline.webp" alt="">
-    </div>
-    <div class="hero-branches" aria-hidden="true">
-      <img class="hero-branch hero-branch-left" src="images/trees/branch-jacaranda.webp" alt="">
-      <img class="hero-branch hero-branch-right" src="images/trees/branch-amaltas.webp" alt="">
-    </div>
+    <template id="hero-editorial-backdrop">
+      <div class="hero-editorial-backdrop" aria-hidden="true">
+        <img src="images/monuments/india-gate-illustrated.webp" alt="">
+        <img src="images/monuments/rashtrapati-bhavan-illustrated.webp" alt="">
+        <svg viewBox="0 0 1440 140" preserveAspectRatio="none">
+          <path fill="var(--apri-100)" d="M0 32C155 32 224 134 438 108S760 100 936 121s318-62 504-93v112H0Z"/>
+          <path fill="var(--peri-200)" fill-opacity=".55" d="M0 99C160 86 261 139 498 130s362-23 516-4 294-27 426-20v34H0Z"/>
+        </svg>
+      </div>
+    </template>
     <div class="hero-copy wrap">
       <div class="hero-main">
         <p class="edition in" style="--i:0">The fourth edition</p>
@@ -97,6 +105,148 @@
       </div>
     </div>
 
+    <div class="photo-hero-visual">
+      <svg class="photo-hero-shape" width="0" height="0" aria-hidden="true">
+        <defs>
+          <clipPath id="daw-photo-wave" clipPathUnits="objectBoundingBox">
+            <path d="M0,.06 C.16,.01 .23,.30 .37,.34 C.50,.38 .59,.12 .75,.13 C.87,.13 .94,.24 1,.28 L1,.76 C.86,.73 .83,.94 .65,.89 C.52,.85 .48,.99 .36,.97 C.24,.95 .23,.78 .12,.86 C.07,.90 .03,.81 0,.77 Z"/>
+          </clipPath>
+        </defs>
+      </svg>
+      <div class="photo-hero-ribbon">
+        <div class="photo-hero-track">
+          <div class="photo-hero-roll">
+            <img src="images/daw/media/highlight-pic6.jpg" alt="Audience at a session" width="1000" height="500">
+            <img src="images/daw/media/highlight-pic3.jpg" alt="Panel discussion" width="1000" height="500">
+            <img src="images/daw/media/highlight-pic4.jpg" alt="Book launch on stage" width="1000" height="500">
+            <img src="images/daw/media/highlight-pic1.jpg" alt="Opening session on stage" width="1000" height="500">
+            <img src="images/daw/media/highlight-pic5.jpg" alt="Delegates meeting between sessions" width="1000" height="500">
+          </div>
+        </div>
+      </div>
+      <div class="photo-hero-landscape" aria-hidden="true">
+        <img src="images/illustrations/distant-delhi-skyline.webp" alt="">
+        <svg viewBox="0 0 1440 100" preserveAspectRatio="none">
+          <path fill="var(--apri-100)" fill-opacity=".72" d="M0 76C215 83 285 36 451 62S681 99 853 67 1125 37 1263 48 1371 47 1440 23V100H0Z"/>
+          <path fill="var(--peri-200)" d="M0 42C156 36 223 93 429 95S632 78 765 90 998 97 1130 78 1341 51 1440 63V100H0Z"/>
+        </svg>
+      </div>
+    </div>
+    <template id="hero-editorial-highlights">
+      <section class="hero-highlights" aria-labelledby="hero-highlights-title">
+        <div class="wrap">
+          <h2 id="hero-highlights-title">Highlights from Previous Sessions</h2>
+          <div class="hero-highlights-grid">
+            <figure>
+              <img src="images/photos/panel.jpg" alt="Panel discussion on stage">
+              <figcaption>Expert Panels &amp; Discussions</figcaption>
+            </figure>
+            <figure>
+              <img src="images/photos/audience.jpg" alt="Attendees in the auditorium">
+              <figcaption>Engaging Sessions</figcaption>
+            </figure>
+            <figure>
+              <img src="images/photos/lounge-conversation.jpg" alt="Delegates speaking between sessions">
+              <figcaption>Networking &amp; Collaboration</figcaption>
+            </figure>
+            <figure>
+              <img src="images/photos/opening-stage.jpg" alt="The DAW opening session">
+              <figcaption>Past Edition Glimpses</figcaption>
+            </figure>
+          </div>
+        </div>
+        <svg class="hero-highlights-wave" viewBox="0 0 1440 48" preserveAspectRatio="none" aria-hidden="true">
+          <path fill="var(--peri-200)" d="M0 6C188 6 250 43 426 30s233-21 354-5 238-24 370-13 193 11 290-6v42H0Z"/>
+          <path fill="var(--peri-500)" fill-opacity=".26" d="M0 30C121 16 238 40 400 43s317-16 450-9 185 11 324-3 214-11 266-2v19H0Z"/>
+        </svg>
+      </section>
+    </template>
+    <template id="hero-collage">
+      <figure class="hero-collage">
+        <div class="hero-collage-scene" tabindex="0" role="group" aria-label="DAW photo globe" aria-describedby="hero-globe-help">
+          <div class="hero-globe-outline">
+            <div class="hero-collage-stack">
+              <img src="images/photos/opening-stage.jpg" alt="The opening session on stage" style="--latitude:0deg;--longitude:0deg" draggable="false" decoding="async">
+              <img src="images/photos/panel.jpg" alt="Panel discussion" style="--latitude:0deg;--longitude:30deg" draggable="false" decoding="async">
+              <img src="images/photos/audience.jpg" alt="Attendees in the main hall" style="--latitude:0deg;--longitude:60deg" draggable="false" decoding="async">
+              <img src="images/photos/keynote.jpg" alt="A speaker at the DAW podium" style="--latitude:0deg;--longitude:90deg" draggable="false" decoding="async">
+              <img src="images/photos/delegates.jpg" alt="Hosts and delegates on stage" style="--latitude:0deg;--longitude:120deg" draggable="false" decoding="async">
+              <img src="images/photos/lounge-conversation.jpg" alt="Delegates meeting between sessions" style="--latitude:0deg;--longitude:150deg" draggable="false" decoding="async">
+              <img src="images/photos/networking-dinner.jpg" alt="Delegates at dinner" style="--latitude:0deg;--longitude:180deg" draggable="false" decoding="async">
+              <img src="images/photos/cultural-evening.jpg" alt="The cultural evening" style="--latitude:0deg;--longitude:210deg" draggable="false" decoding="async">
+              <img src="images/daw/media/highlight-pic1.jpg" alt="Opening session" style="--latitude:0deg;--longitude:240deg" draggable="false" decoding="async">
+              <img src="images/daw/media/highlight-pic2.jpg" alt="Delegates in the main hall" style="--latitude:0deg;--longitude:270deg" draggable="false" decoding="async">
+              <img src="images/daw/media/highlight-pic3.jpg" alt="Panel discussion" style="--latitude:0deg;--longitude:300deg" draggable="false" decoding="async">
+              <img src="images/daw/media/highlight-pic4.jpg" alt="Book launch" style="--latitude:0deg;--longitude:330deg" draggable="false" decoding="async">
+              <img src="images/daw/media/highlight-pic5.jpg" alt="Delegates meeting between sessions" style="--latitude:34deg;--longitude:18deg" draggable="false" decoding="async">
+              <img src="images/daw/media/highlight-pic6.jpg" alt="Audience at a session" style="--latitude:34deg;--longitude:54deg" draggable="false" decoding="async">
+              <img src="images/daw/media/highlight-pic7.jpg" alt="Past session highlight" style="--latitude:34deg;--longitude:90deg" draggable="false" decoding="async">
+              <img src="images/daw/media/highlight-pic8.jpg" alt="Past session highlight" style="--latitude:34deg;--longitude:126deg" draggable="false" decoding="async">
+              <img src="images/daw/media/highlight-pic9.jpg" alt="Past session highlight" style="--latitude:34deg;--longitude:162deg" draggable="false" decoding="async">
+              <img src="images/daw/media/highlight-pic10.jpg" alt="Past session highlight" style="--latitude:34deg;--longitude:198deg" draggable="false" decoding="async">
+              <img src="images/venue/s-block.jpg" alt="S Block at the High Court of Delhi" style="--latitude:34deg;--longitude:234deg" draggable="false" decoding="async">
+              <img src="images/venue/diac-aerial.jpg" alt="Aerial view of the Delhi International Arbitration Centre" style="--latitude:34deg;--longitude:270deg" draggable="false" decoding="async">
+              <img src="images/daw/media/media-1.jpg" alt="DAW archive photograph" style="--latitude:34deg;--longitude:306deg" draggable="false" decoding="async">
+              <img src="images/daw/media/media-12.jpg" alt="DAW archive photograph" style="--latitude:34deg;--longitude:342deg" draggable="false" decoding="async">
+              <img src="images/daw/media/media-24.jpg" alt="DAW archive photograph" style="--latitude:-34deg;--longitude:0deg" draggable="false" decoding="async">
+              <img src="images/daw/media/media-36.jpg" alt="DAW archive photograph" style="--latitude:-34deg;--longitude:36deg" draggable="false" decoding="async">
+              <img src="images/daw/media/media-48.jpg" alt="DAW archive photograph" style="--latitude:-34deg;--longitude:72deg" draggable="false" decoding="async">
+              <img src="images/daw/media/media-60.jpg" alt="DAW archive photograph" style="--latitude:-34deg;--longitude:108deg" draggable="false" decoding="async">
+              <img src="images/daw/media/media-72.jpg" alt="DAW archive photograph" style="--latitude:-34deg;--longitude:144deg" draggable="false" decoding="async">
+              <img src="images/daw/media/media-84.jpg" alt="DAW archive photograph" style="--latitude:-34deg;--longitude:180deg" draggable="false" decoding="async">
+              <img src="images/daw/media/media-91.jpg" alt="DAW archive photograph" style="--latitude:-34deg;--longitude:216deg" draggable="false" decoding="async">
+              <img src="images/daw/media/media-96.jpg" alt="DAW archive photograph" style="--latitude:-34deg;--longitude:252deg" draggable="false" decoding="async">
+              <img src="images/daw/media/media-101.jpg" alt="DAW archive photograph" style="--latitude:-34deg;--longitude:288deg" draggable="false" decoding="async">
+              <img src="images/daw/media/media-106.jpg" alt="DAW archive photograph" style="--latitude:-34deg;--longitude:324deg" draggable="false" decoding="async">
+              <img class="hero-globe-cap" src="images/daw/media/media-111.jpg" alt="DAW archive photograph" style="--latitude:60deg;--longitude:0deg;--cap-facing:-18deg" draggable="false" decoding="async">
+              <img class="hero-globe-cap" src="images/daw/media/media-116.jpg" alt="DAW archive photograph" style="--latitude:60deg;--longitude:60deg;--cap-facing:-18deg" draggable="false" decoding="async">
+              <img class="hero-globe-cap" src="images/daw/media/media-121.jpg" alt="DAW archive photograph" style="--latitude:60deg;--longitude:120deg;--cap-facing:-18deg" draggable="false" decoding="async">
+              <img class="hero-globe-cap" src="images/daw/media/media-126.jpg" alt="DAW archive photograph" style="--latitude:60deg;--longitude:180deg;--cap-facing:-18deg" draggable="false" decoding="async">
+              <img class="hero-globe-cap" src="images/daw/media/media-19.jpg" alt="DAW archive photograph" style="--latitude:60deg;--longitude:240deg;--cap-facing:-18deg" draggable="false" decoding="async">
+              <img class="hero-globe-cap" src="images/daw/media/media-27.jpg" alt="DAW archive photograph" style="--latitude:60deg;--longitude:300deg;--cap-facing:-18deg" draggable="false" decoding="async">
+              <img class="hero-globe-cap" src="images/daw/media/media-8.jpg" alt="DAW archive photograph" style="--latitude:-60deg;--longitude:0deg;--cap-facing:18deg" draggable="false" decoding="async">
+              <img class="hero-globe-cap" src="images/daw/media/media-16.jpg" alt="DAW archive photograph" style="--latitude:-60deg;--longitude:60deg;--cap-facing:18deg" draggable="false" decoding="async">
+              <img class="hero-globe-cap" src="images/daw/media/media-32.jpg" alt="DAW archive photograph" style="--latitude:-60deg;--longitude:120deg;--cap-facing:18deg" draggable="false" decoding="async">
+              <img class="hero-globe-cap" src="images/daw/media/media-45.jpg" alt="DAW archive photograph" style="--latitude:-60deg;--longitude:180deg;--cap-facing:18deg" draggable="false" decoding="async">
+              <img class="hero-globe-cap" src="images/daw/media/media-53.jpg" alt="DAW archive photograph" style="--latitude:-60deg;--longitude:240deg;--cap-facing:18deg" draggable="false" decoding="async">
+              <img class="hero-globe-cap" src="images/daw/media/media-63.jpg" alt="DAW archive photograph" style="--latitude:-60deg;--longitude:300deg;--cap-facing:18deg" draggable="false" decoding="async">
+            </div>
+          </div>
+          <img class="hero-globe-feature" src="images/photos/opening-stage.jpg" alt="The opening session on stage" draggable="false">
+        </div>
+        <p id="hero-globe-help">Drag or use the arrow keys to rotate</p>
+      </figure>
+    </template>
+    <template id="hero-photo-lanes">
+      <div class="hero-photo-lanes" role="group" aria-label="Scenes from past Delhi Arbitration Weekends">
+        <div class="hero-photo-lane hero-photo-lane-left">
+          <div class="hero-photo-lane-track">
+            <div class="hero-photo-lane-cycle">
+              <img src="images/photos/lounge-conversation.jpg" alt="Delegates in conversation">
+              <img src="images/photos/panel.jpg" alt="A DAW panel discussion">
+              <img src="images/photos/delegates.jpg" alt="Hosts and delegates on stage">
+              <img src="images/photos/keynote.jpg" alt="A speaker at the DAW podium">
+            </div>
+          </div>
+        </div>
+        <div class="hero-photo-lane hero-photo-lane-center">
+          <img src="images/daw/media/highlight-pic4.jpg" alt="A book launch at DAW">
+          <img class="hero-photo-court" src="images/venue/supreme-court-hero.webp" alt="Supreme Court of India">
+          <img src="images/photos/opening-stage.jpg" alt="The opening session on stage">
+        </div>
+        <div class="hero-photo-lane hero-photo-lane-right">
+          <div class="hero-photo-lane-track">
+            <div class="hero-photo-lane-cycle">
+              <img src="images/daw/media/highlight-pic6.jpg" alt="Attendees at a session">
+              <img src="images/photos/audience.jpg" alt="The conference audience">
+              <img src="images/daw/media/highlight-pic3.jpg" alt="Panel discussion">
+              <img src="images/photos/cultural-evening.jpg" alt="The cultural evening">
+            </div>
+          </div>
+        </div>
+      </div>
+    </template>
+    <template id="hero-live-visual">
     <div class="scene" role="img" aria-label="Illustrated Delhi skyline with the Red Fort, the Supreme Court, Parliament House, India Gate, Jantar Mantar, Rashtrapati Bhavan and Jama Masjid">
       <svg class="skyline-hill skyline-backdrop" viewBox="0 0 1440 360" preserveAspectRatio="none" aria-hidden="true"><path fill="#f7e0cc" d="M0 222 C110 128 220 135 360 243 S570 228 720 193 S940 255 1080 234 S1280 133 1440 195 V360 H0Z"/></svg>
       <svg class="skyline-hill skyline-midground" viewBox="0 0 1440 360" preserveAspectRatio="none" aria-hidden="true"><path fill="var(--apri-100)" d="M0 224 C130 198 240 219 360 240 S610 231 720 233 S950 210 1080 225 S1320 208 1440 221 V360 H0Z"/></svg>
@@ -140,6 +290,7 @@
     <button class="hero-next" type="button" aria-label="Reveal the Delhi skyline" hidden>
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 7 6 6 6-6m-12 6 6 6 6-6"/></svg>
     </button>
+    </template>
   </div>
 </section>
 
@@ -539,7 +690,7 @@
   </div>
 </footer>
 
-<script src="js/main.js?v=hero-load" defer></script>
+<script src="js/main.js?v=hero-photo-lanes" defer></script>
 <script src="js/pages.js?v=9" defer></script>
 </body>
 </html>

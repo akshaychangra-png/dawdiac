@@ -55,9 +55,146 @@
     sections.forEach((s) => navObserver.observe(s));
   }
 
-  /* The hero opens directly on its final state: no scroll-triggered intro and no scroll lock. */
+  /* Temporary homepage design selector. */
   const hero = document.getElementById('hero');
-  if (hero) {
+  const heroOptions = hero?.querySelector('.hero-options');
+  if (heroOptions) {
+    const requestedVersion = new URLSearchParams(location.search).get('hero');
+    const version = ['1', '2', '3', '4', '5'].includes(requestedVersion) ? requestedVersion : '2';
+    hero.dataset.heroVersion = version;
+    heroOptions.querySelector(`a[href="?hero=${version}"]`).setAttribute('aria-current', 'true');
+    heroOptions.querySelector('.hero-option-label').textContent = `V${version}`;
+    heroOptions.querySelector('summary').setAttribute('aria-label', `Choose hero version, Version ${version} selected`);
+    heroOptions.hidden = false;
+
+    if (version === '1') {
+      hero.querySelector('.hero-copy').before(document.getElementById('hero-editorial-backdrop').content.cloneNode(true));
+      hero.querySelector('.photo-hero-visual').replaceWith(document.getElementById('hero-editorial-highlights').content.cloneNode(true));
+    } else if (version === '3') {
+      hero.classList.remove('photo-hero');
+      if (!reduce && !matchMedia('(max-height: 520px) and (orientation: landscape)').matches) {
+        hero.classList.add('hero-story');
+      }
+      hero.querySelector('.photo-hero-visual').replaceWith(document.getElementById('hero-live-visual').content.cloneNode(true));
+      playLiveHero(hero);
+    } else if (version === '4') {
+      hero.querySelector('.photo-hero-visual').replaceWith(document.getElementById('hero-collage').content.cloneNode(true));
+      enablePhotoGlobe(hero.querySelector('.hero-collage-scene'));
+    } else if (version === '5') {
+      hero.querySelector('.photo-hero-visual').replaceWith(document.getElementById('hero-photo-lanes').content.cloneNode(true));
+      hero.querySelectorAll('.hero-photo-lane-track').forEach((track) => {
+        const repeat = track.firstElementChild.cloneNode(true);
+        repeat.setAttribute('aria-hidden', 'true');
+        track.append(repeat);
+      });
+    } else {
+      const photoTrack = hero.querySelector('.photo-hero-track');
+      const repeat = photoTrack.firstElementChild.cloneNode(true);
+      repeat.setAttribute('aria-hidden', 'true');
+      photoTrack.append(repeat);
+      photoTrack.classList.add('is-looping');
+    }
+  }
+
+  function enablePhotoGlobe(globe) {
+    const featured = globe.querySelector('.hero-globe-feature');
+    const cards = [...globe.querySelectorAll('.hero-collage-stack img')];
+    const equator = cards.slice(0, 12);
+    cards.forEach((card) => {
+      card.addEventListener('error', () => {
+        const retryUrl = new URL(card.src);
+        retryUrl.searchParams.set('retry', '1');
+        card.src = retryUrl.href;
+      }, { once: true });
+    });
+    const anglePerPhoto = 360 / equator.length;
+    let featuredIndex = 0;
+    let featuredAnimation;
+    let pitch = 0;
+    let yaw = 0;
+    let drag = null;
+    const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
+    const motionEnabled = () => !motionPreference.matches && !doc.classList.contains('a11y-still');
+    let spinFrame;
+    let previousTime;
+    let coastVelocity = 0;
+    const rotate = (horizontal, vertical) => {
+      yaw = (yaw + horizontal) % 360;
+      pitch = Math.max(-32, Math.min(32, pitch + vertical));
+      globe.style.setProperty('--globe-yaw', `${yaw}deg`);
+      globe.style.setProperty('--globe-pitch', `${pitch}deg`);
+      const index = (Math.round(-yaw / anglePerPhoto) + equator.length) % equator.length;
+      if (index !== featuredIndex) {
+        featuredIndex = index;
+        featured.src = equator[index].src;
+        featured.alt = equator[index].alt;
+        featuredAnimation?.cancel();
+        if (motionEnabled()) {
+          featuredAnimation = featured.animate([
+            { transform: 'translate(-50%, -50%) scale(0.91)', opacity: 0.72 },
+            { transform: 'translate(-50%, -50%) scale(1.035)', opacity: 1, offset: 0.68 },
+            { transform: 'translate(-50%, -50%) scale(1)', opacity: 1 }
+          ], { duration: 340, easing: 'cubic-bezier(.2,.65,.3,1)' });
+        }
+      }
+    };
+
+    const spin = (now) => {
+      const elapsed = previousTime === undefined ? 0 : Math.min(32, now - previousTime);
+      previousTime = now;
+      if (motionEnabled() && !drag && !globe.matches(':focus-visible')) {
+        rotate((0.0035 + coastVelocity) * elapsed, 0);
+        coastVelocity *= Math.exp(-elapsed / 165);
+      }
+      spinFrame = requestAnimationFrame(spin);
+    };
+
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(([entry]) => {
+        cancelAnimationFrame(spinFrame);
+        previousTime = undefined;
+        if (entry.isIntersecting) spinFrame = requestAnimationFrame(spin);
+      }).observe(globe);
+    } else {
+      spinFrame = requestAnimationFrame(spin);
+    }
+
+    globe.addEventListener('pointerdown', (event) => {
+      if (event.button !== 0 || drag) return;
+      coastVelocity = 0;
+      drag = { id: event.pointerId, x: event.clientX, y: event.clientY, time: event.timeStamp, velocity: 0 };
+      globe.setPointerCapture(event.pointerId);
+      globe.classList.add('is-dragging');
+    });
+    globe.addEventListener('pointermove', (event) => {
+      if (drag?.id !== event.pointerId) return;
+      const sensitivity = 180 / globe.clientWidth;
+      const horizontal = (event.clientX - drag.x) * sensitivity;
+      drag.velocity = horizontal / Math.max(10, event.timeStamp - drag.time);
+      drag.time = event.timeStamp;
+      rotate(horizontal, (drag.y - event.clientY) * sensitivity);
+      drag.x = event.clientX;
+      drag.y = event.clientY;
+    });
+    globe.addEventListener('lostpointercapture', (event) => {
+      if (drag?.id !== event.pointerId) return;
+      if (motionEnabled() && event.timeStamp - drag.time < 85) {
+        coastVelocity = Math.max(-0.35, Math.min(0.35, drag.velocity));
+      }
+      drag = null;
+      globe.classList.remove('is-dragging');
+    });
+
+    const directions = { ArrowLeft: [-15, 0], ArrowRight: [15, 0], ArrowUp: [0, -12], ArrowDown: [0, 12] };
+    globe.addEventListener('keydown', (event) => {
+      const direction = directions[event.key];
+      if (!direction) return;
+      event.preventDefault();
+      rotate(...direction);
+    });
+  }
+
+  function playLiveHero(hero) {
     const stage = hero.querySelector('.hero-stage');
     const next = hero.querySelector('.hero-next');
     doc.classList.remove('hero-lock');
