@@ -26,8 +26,8 @@
   })(document.documentElement);
 </script>
 <link rel="stylesheet" href="css/fonts.css">
-<link rel="stylesheet" href="css/style.css?v=container">
-<link rel="stylesheet" href="css/pages.css?v=7">
+<link rel="stylesheet" href="css/style.css?v=reg3">
+<link rel="stylesheet" href="css/pages.css?v=9">
 <link rel="stylesheet" href="css/a11y.css?v=8">
 <script src="js/a11y.js?v=4"></script>
 </head>
@@ -39,7 +39,7 @@
     <a class="brand" href="#hero" aria-label="Delhi Arbitration Weekend, home page">
       <img src="images/brand/daw-logo-gold.webp" alt="Delhi Arbitration Weekend" width="400" height="177">
     </a>
-    <a class="btn btn-solid btn-sm header-cta" href="#register">Register now</a>
+    <a class="btn btn-solid btn-sm header-cta" href="register.html">Register now</a>
     <button class="menu-btn" aria-expanded="false" aria-controls="nav"><span></span><span></span><span class="sr">Menu</span></button>
     <nav class="nav" id="nav" aria-label="Main">
       <a href="index.html" aria-current="page">Home</a>
@@ -48,7 +48,7 @@
       <a href="digital-library.html">Digital Library</a>
       <a href="committees.html">Committees</a>
       <a href="contact.html">Contact</a>
-      <a class="btn btn-solid btn-sm" href="index.html#register">Register now</a>
+      <a class="btn btn-solid btn-sm" href="register.html">Register now</a>
     </nav>
   </div>
 </header>
@@ -103,7 +103,7 @@
         </div>
         <p class="hero-sub in" style="--i:2">An initiative of the Delhi International Arbitration Centre, under the aegis of the High Court of Delhi.</p>
         <div class="hero-cta in" style="--i:3">
-          <a class="btn btn-solid" href="#register">Register now
+          <a class="btn btn-solid" href="register.html">Register now
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg>
           </a>
           <a class="btn btn-ghost" href="#conversation">Flow of Conversation</a>
@@ -162,7 +162,7 @@
   <div class="wrap regbar-inner">
     <p class="serif-lg">Registrations Open Now</p>
     <p class="regbar-note">Limited seats only.</p>
-    <a class="btn btn-solid" href="#register">Register now</a>
+    <a class="btn btn-solid" href="register.html">Register now</a>
   </div>
 </section>
 
@@ -323,21 +323,27 @@
 </section>
 
 <!-- ============ REGISTER ============ -->
-<section class="register" id="register">
+<section class="register" id="register" aria-labelledby="register-title">
+  <div class="reg-scene" aria-hidden="true">
+    <span class="reg-sun"></span>
+    <img class="reg-tree reg-tree-l" src="images/trees/gulmohar.webp" alt="" loading="lazy">
+    <img class="reg-shrub reg-shrub-l" src="images/trees/shrubs-lavender.webp" alt="" loading="lazy">
+    <img class="reg-court" src="images/monuments/supreme-court-illustrated.webp" alt="" loading="lazy" width="1100" height="550">
+    <img class="reg-shrub reg-shrub-r" src="images/trees/shrubs-lavender.webp" alt="" loading="lazy">
+    <img class="reg-tree reg-tree-r" src="images/trees/sapling-jacaranda.webp" alt="" loading="lazy">
+    <svg class="reg-hills" viewBox="0 0 1440 160" preserveAspectRatio="none"><path fill="#e4e2f7" d="M0 92 C240 58 470 104 720 96 S1150 40 1440 62 V160 H0Z"/><path fill="#cfd0f1" d="M0 124 C260 100 520 132 760 122 S1180 96 1440 108 V160 H0Z"/></svg>
+  </div>
   <div class="wrap register-inner">
-    <div class="reveal">
-      <p class="serif-xl">Registrations Open Now</p>
-      <ul class="notes">
+    <div class="reg-copy reveal">
+      <p class="reg-kicker">Register now</p>
+      <h2 class="serif-xl" id="register-title">Registrations Open <em>Now</em></h2>
+      <ul class="reg-checks">
         <li>Limited seats only.</li>
         <li>Registrations are subject to confirmation.</li>
         <li>Registration fee is applicable for specific categories.</li>
       </ul>
-      <a class="btn btn-solid" href="#register">Open the registration form</a>
+      <a class="btn btn-solid reg-cta" href="register.html">Open the registration form<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
     </div>
-    <figure class="qr reveal">
-      <img src="images/brand/registration-qr.png" alt="QR code for the registration form" width="174" height="174">
-      <figcaption>Scan to register</figcaption>
-    </figure>
   </div>
 </section>
 

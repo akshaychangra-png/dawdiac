@@ -507,15 +507,68 @@ p { margin: 0 0 14px; }
 @media (max-width: 860px) { .cards { grid-template-columns: minmax(0, 1fr); } .card { min-height: 0; } }
 
 /* ---------- Register ---------- */
-.register { background: var(--apri-100); padding-block: clamp(64px, 8vw, 104px); }
-.register-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 40px; }
-.serif-xl { font: 700 clamp(40px, 5.4vw, 64px)/1.02 var(--serif); color: var(--peri-700); margin-bottom: 18px; }
-.notes { list-style: none; padding: 0; margin: 0 0 28px; color: var(--ink); font-weight: 600; }
-.notes li { padding-left: 22px; position: relative; margin-bottom: 6px; }
-.notes li::before { content: ""; position: absolute; left: 0; top: .6em; width: 9px; height: 9px; border-radius: 50%; background: var(--apri-500); }
-.qr { margin: 0; background: #fff; padding: 22px 22px 14px; border-radius: var(--radius-md); text-align: center; box-shadow: 0 24px 40px -28px rgba(38, 49, 94, .45); }
-.qr img { width: 174px; height: 174px; image-rendering: pixelated; }
-.qr figcaption { margin-top: 10px; font: 600 15px/1 var(--display); letter-spacing: .05em; color: var(--peri-700); }
+.register {
+  position: relative; overflow: hidden; isolation: isolate;
+  background: linear-gradient(100deg, #fdf3ee 0%, #fbeee9 45%, #f6eef6 100%);
+  padding-block: clamp(64px, 8vw, 112px) clamp(120px, 12vw, 150px);
+}
+.register-inner { position: relative; z-index: 2; }
+.reg-copy { max-width: 760px; }
+@media (min-width: 1081px) { .register .serif-xl { white-space: nowrap; } }
+.reg-kicker {
+  display: flex; align-items: center; gap: 18px; margin-bottom: 14px;
+  font: 600 15px/1 var(--display); letter-spacing: .22em; text-transform: uppercase; color: var(--ink-deep);
+}
+.reg-kicker::before { content: ""; width: 44px; height: 2px; border-radius: 2px; background: var(--apri-600); }
+.serif-xl { font: 700 clamp(40px, 5.4vw, 68px)/1.02 var(--serif); color: var(--ink-deep); margin-bottom: 26px; }
+.serif-xl em { color: var(--apri-600); }
+.reg-checks { list-style: none; padding: 0; margin: 0 0 34px; color: var(--ink-deep); font-size: 18px; }
+.reg-checks li { position: relative; padding-left: 44px; margin-bottom: 14px; line-height: 1.45; }
+.reg-checks li::before {
+  content: ""; position: absolute; left: 0; top: -2px; width: 30px; height: 30px; border-radius: 50%;
+  background: var(--apri-100) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23E58C66' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12.5 4 4 8-9'/%3E%3C/svg%3E") center / 16px no-repeat;
+}
+.reg-cta { min-height: 58px; padding-inline: 30px; font-size: 18px; gap: 14px; }
+.reg-cta svg { flex: none; width: 22px; height: 22px; transition: transform .25s var(--ease-out); }
+.reg-cta:hover svg { transform: translateX(4px); }
+
+.reg-scene { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.reg-scene img { position: absolute; height: auto; }
+.reg-sun {
+  position: absolute; right: 8%; bottom: 14%; width: min(42vw, 560px); aspect-ratio: 1; border-radius: 50%;
+  background: radial-gradient(circle at 50% 45%, #fbe0cf 0%, #fbe6da 55%, rgba(251, 230, 218, 0) 72%);
+}
+.reg-court { right: 9%; bottom: 46px; width: min(36vw, 500px); }
+.reg-tree-l { right: calc(9% + min(31vw, 430px)); bottom: 52px; width: min(12vw, 170px); }
+.reg-tree-r { right: 2%; bottom: 52px; width: min(7vw, 96px); }
+.reg-shrub { width: min(9vw, 128px); bottom: 34px; }
+.reg-shrub-l { right: calc(9% + min(27vw, 380px)); }
+.reg-shrub-r { right: 9%; }
+.reg-hills { position: absolute; left: 0; bottom: 0; width: 100%; height: clamp(90px, 10vw, 150px); }
+
+@media (max-width: 1080px) {
+  .reg-court { width: 40vw; right: 4%; }
+  .reg-sun { right: 2%; }
+  .reg-tree-l { right: calc(4% + 35vw); }
+  .reg-shrub-l { right: calc(4% + 30vw); }
+  .reg-shrub-r { right: 4%; }
+  .reg-tree-r { display: none; }
+  .reg-copy { max-width: 52%; }
+}
+@media (max-width: 760px) {
+  .register { padding-block: 64px 0; }
+  .reg-copy { max-width: none; }
+  .reg-scene { position: relative; height: 250px; margin-top: 8px; }
+  .reg-sun { width: 300px; right: 50%; translate: 50% 0; bottom: 20px; }
+  .reg-court { width: min(78vw, 360px); right: 50%; translate: 50% 0; bottom: 38px; }
+  .reg-tree-l { width: 84px; right: auto; left: 0; bottom: 48px; }
+  .reg-shrub { width: 90px; bottom: 28px; }
+  .reg-shrub-l { right: auto; left: 18%; }
+  .reg-shrub-r { right: 6%; }
+  .reg-hills { height: 90px; }
+  .register { display: flex; flex-direction: column-reverse; }
+  .reg-cta { width: 100%; justify-content: center; }
+}
 
 .diac-logo { width: 200px; height: auto; margin-bottom: 22px; }
 
