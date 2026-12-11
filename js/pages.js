@@ -219,3 +219,21 @@
     requestAnimationFrame(step);
   }, 2300);
 })();
+
+/* Footer sky: start from the background colour of whatever sits just above it, so there is no visible band. */
+(() => {
+  const foot = document.querySelector('.foot-home');
+  if (!foot) return;
+  const clear = (c) => !c || c === 'transparent' || /rgba\(.*,\s*0\)$/.test(c);
+  // The page wrapper, then its last top-level section: whichever paints a background last wins.
+  const above = foot.previousElementSibling;
+  let colour = '';
+  let last = above && above.lastElementChild;
+  while (last && /fixed|absolute/.test(getComputedStyle(last).position)) last = last.previousElementSibling;
+  [above, last].forEach((el) => {
+    if (!el) return;
+    const bg = getComputedStyle(el).backgroundColor;
+    if (!clear(bg)) colour = bg;
+  });
+  foot.style.setProperty('--foot-top', colour || getComputedStyle(document.body).backgroundColor || '#fff');
+})();

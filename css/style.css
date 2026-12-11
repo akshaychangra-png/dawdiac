@@ -1128,3 +1128,14 @@ html.fonts-pending #hero :is(.hero-intro, .hero-copy) * { animation-play-state: 
 .hero-story { height: auto; }
 .hero-story .hero-stage { position: relative; }
 .hero-intro { display: none; }
+
+/* Footer: no band above the skyline. The sky starts in the colour of the section above it
+   (set by pages.js as --foot-top) and fades into the warm glow behind the monuments. */
+.site-footer { margin-top: 0; }
+.foot-home .foot-landscape {
+  height: calc(clamp(124px, 22vw, 352px) + clamp(40px, 6vw, 80px));
+  background:
+    radial-gradient(ellipse 60% 55% at 50% 92%, rgba(255, 231, 220, .9) 0%, rgba(255, 231, 220, 0) 100%),
+    linear-gradient(var(--foot-top, #fff) 0%, var(--foot-top, #fff) 18%, #faf6fc 62%, #fdf8f9 100%);
+}
+@media (max-width: 760px) { .foot-home .foot-landscape { height: 168px; } }
