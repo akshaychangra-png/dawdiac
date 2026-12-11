@@ -545,3 +545,23 @@ a.chip:hover { background: var(--peri-200); }
 /* Float the section legends so the divider line sits above them, not through them. */
 .fs > legend { float: left; width: 100%; }
 .fs > legend + * { clear: both; }
+
+/* ---------- Map marker (drawn over the Google map, tip on the map centre) ---------- */
+.map-pin { position: absolute; left: 50%; top: 50%; z-index: 2; pointer-events: none; transition: opacity .3s; }
+.map.is-active .map-pin { opacity: 0; }
+.map-pin-mark { position: absolute; left: -17px; top: -46px; width: 34px; height: 46px; filter: drop-shadow(0 6px 8px rgba(38, 49, 94, .35)); }
+.map-pin-mark svg { width: 100%; height: 100%; display: block; }
+.map-pin-pulse { position: absolute; left: -14px; top: -14px; width: 28px; height: 28px; border-radius: 50%; background: rgba(229, 140, 102, .45); z-index: -1; }
+.map-pin-label {
+  position: absolute; left: 0; bottom: 56px; translate: -50% 0; width: max-content; max-width: min(300px, 78vw);
+  padding: 10px 14px; border-radius: 12px; background: #fff; text-align: center;
+  box-shadow: 0 10px 24px -10px rgba(38, 49, 94, .5); font: 500 13px/1.35 var(--sans); color: var(--ink);
+}
+.map-pin-label strong { display: block; font: 700 15px/1.25 var(--display); color: var(--ink-deep); }
+.map-pin-label::after { content: ""; position: absolute; left: 50%; bottom: -6px; width: 12px; height: 12px; background: #fff; translate: -50% 0; rotate: 45deg; }
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.a11y-still) .map-pin-pulse { animation: map-pulse 2.2s ease-out infinite; }
+}
+@keyframes map-pulse { from { transform: scale(.6); opacity: 1; } to { transform: scale(2.6); opacity: 0; } }
+.map-home { min-height: 440px; }
+@media (max-width: 760px) { .map-home { min-height: 340px; } .map-pin-label { font-size: 12px; } .map-pin-label strong { font-size: 14px; } }

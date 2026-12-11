@@ -173,3 +173,49 @@
     window.addEventListener('resize', () => go(index, false));
   });
 })();
+
+/* Maps: hide the drawn marker once the visitor starts moving the map, since it marks the starting centre. */
+(() => {
+  const maps = [...document.querySelectorAll('[data-map]')];
+  if (!maps.length) return;
+  window.addEventListener('blur', () => {
+    setTimeout(() => {
+      const active = document.activeElement;
+      maps.forEach((m) => { if (active && m.contains(active) && active.tagName === 'IFRAME') m.classList.add('is-active'); });
+    });
+  });
+})();
+
+/* Register page: after the hero has played, glide gently down to the form. */
+(() => {
+  const form = document.getElementById('reg-form');
+  if (!form || location.hash) return;
+  const doc = document.documentElement;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || doc.classList.contains('a11y-still')) return;
+  let cancelled = false;
+  const cancel = () => { cancelled = true; };
+  const opts = { passive: true, once: true };
+  ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach((t) => window.addEventListener(t, cancel, opts));
+  const startY = window.scrollY;
+  setTimeout(() => {
+    if (cancelled || Math.abs(window.scrollY - startY) > 4 || form.hidden) return;
+    const header = parseFloat(getComputedStyle(doc).getPropertyValue('--header-h')) || 84;
+    const target = Math.max(0, form.getBoundingClientRect().top + window.scrollY - header - 32);
+    const from = window.scrollY;
+    const distance = target - from;
+    if (distance < 40) return;
+    const duration = Math.min(2200, 1300 + distance * 0.6);
+    const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+    const prev = doc.style.scrollBehavior;
+    doc.style.scrollBehavior = 'auto';
+    const t0 = performance.now();
+    const step = (now) => {
+      if (cancelled) { doc.style.scrollBehavior = prev; return; }
+      const t = Math.min(1, (now - t0) / duration);
+      window.scrollTo(0, from + distance * ease(t));
+      if (t < 1) requestAnimationFrame(step);
+      else doc.style.scrollBehavior = prev;
+    };
+    requestAnimationFrame(step);
+  }, 2300);
+})();
