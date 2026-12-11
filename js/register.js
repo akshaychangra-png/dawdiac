@@ -142,26 +142,62 @@
   const thisYear = today.getFullYear();
   const latest = new Date(Date.UTC(thisYear - MIN_AGE, today.getMonth(), today.getDate()));
   const earliest = new Date(Date.UTC(thisYear - MAX_AGE - 1, today.getMonth(), today.getDate() + 1));
-  const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-  const dd = $('dob_day'); const dm = $('dob_month'); const dy = $('dob_year');
-  for (let y = thisYear - MIN_AGE; y >= thisYear - MAX_AGE - 1; y--) dy.insertAdjacentHTML('beforeend', `<option value="${y}">${y}</option>`);
-  MONTHS.forEach((m, i) => dm.insertAdjacentHTML('beforeend', `<option value="${String(i + 1).padStart(2, '0')}">${m}</option>`));
-  const fillDays = () => {
-    const keep = dd.value;
-    const n = dy.value && dm.value ? new Date(Date.UTC(+dy.value, +dm.value, 0)).getUTCDate() : 31;
-    dd.innerHTML = '<option value="">Day</option>' + Array.from({ length: n }, (_, i) => `<option value="${String(i + 1).padStart(2, '0')}">${i + 1}</option>`).join('');
-    if (keep && +keep <= n) dd.value = keep;
-  };
-  fillDays();
-  $('dob-hint').textContent = `You must be between ${MIN_AGE} and ${MAX_AGE} years old.`;
+  const pad = (n) => String(n).padStart(2, '0');
+  const iso = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+  const shown = $('dob_display');
+
+  const minD = new Date(earliest.getUTCFullYear(), earliest.getUTCMonth(), earliest.getUTCDate());
+  const maxD = new Date(latest.getUTCFullYear(), latest.getUTCMonth(), latest.getUTCDate());
+  // Typed text DD/MM/YYYY becomes the API value YYYY-MM-DD.
   const syncDob = () => {
-    $('dob').value = dd.value && dm.value && dy.value ? `${dy.value}-${dm.value}-${dd.value}` : '';
+    const m = shown.value.trim().match(/^(\d{1,2})[/.-](\d{1,2})[/.-](\d{4})$/);
+    $('dob').value = m ? `${m[3]}-${pad(m[2])}-${pad(m[1])}` : (shown.value.trim() ? 'invalid' : '');
   };
-  [dy, dm].forEach((el) => el.addEventListener('change', fillDays));
-  [dd, dm, dy].forEach((el) => el.addEventListener('change', () => {
+  shown.addEventListener('input', () => {
+    // Digits only, with the slashes added as you type.
+    const d = shown.value.replace(/\D/g, '').slice(0, 8);
+    shown.value = d.length > 4 ? `${d.slice(0, 2)}/${d.slice(2, 4)}/${d.slice(4)}` : d.length > 2 ? `${d.slice(0, 2)}/${d.slice(2)}` : d;
     syncDob();
-    if (dd.value && dm.value && dy.value) check($('dob'));
-  }));
+    if (shown.getAttribute('aria-invalid')) check($('dob'));
+  });
+  shown.addEventListener('blur', () => { syncDob(); if (shown.value) check($('dob')); });
+  // jQuery UI calendar with month and year lists in its header.
+  const touch = matchMedia('(pointer: coarse)').matches;
+  if (touch) shown.readOnly = true; // phones pick from the calendar rather than the keyboard
+  $('dob-hint').textContent = `${touch ? 'Tap to pick it from the calendar.' : 'Type it as DD/MM/YYYY or pick it from the calendar.'} You must be between ${MIN_AGE} and ${MAX_AGE} years old.`;
+  const startPicker = () => {
+    const jq = window.jQuery;
+    if (!jq || !jq.fn.datepicker) return false;
+    jq(shown).datepicker({
+      dateFormat: 'dd/mm/yy',
+      changeMonth: true,
+      changeYear: true,
+      yearRange: `${minD.getFullYear()}:${maxD.getFullYear()}`,
+      minDate: minD,
+      maxDate: maxD,
+      defaultDate: new Date(maxD.getFullYear() - 14, 0, 1),
+      showOtherMonths: true,
+      selectOtherMonths: true,
+      firstDay: 1,
+      monthNamesShort: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+      dayNamesMin: ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'],
+      showOn: touch ? 'focus' : 'button',
+      onSelect: () => { syncDob(); check($('dob')); shown.focus(); },
+      beforeShow: (input, inst) => { setTimeout(() => inst.dpDiv.addClass('daw-cal'), 0); },
+    });
+    if (!touch) {
+      // Use our own calendar button in place of the one jQuery UI adds.
+      jq(shown).next('.ui-datepicker-trigger').remove();
+      shown.closest('.dob-wrap').querySelector('.dob-btn').addEventListener('click', () => {
+        const open = jq('#ui-datepicker-div').is(':visible');
+        jq(shown).datepicker(open ? 'hide' : 'show');
+      });
+    } else {
+      shown.closest('.dob-wrap').querySelector('.dob-btn').addEventListener('click', () => shown.focus());
+    }
+    return true;
+  };
+  if (!startPicker()) window.addEventListener('load', startPicker, { once: true });
 
   /* ---------- Photo preview ---------- */
   const photo = $('profile_photo');
@@ -196,7 +232,7 @@
     const box = $(`${el.id}-err`);
     if (box) box.textContent = msg;
     if (msg) el.setAttribute('aria-invalid', 'true'); else el.removeAttribute('aria-invalid');
-    if (el.id === 'dob') [dd, dm, dy].forEach((s) => (msg ? s.setAttribute('aria-invalid', 'true') : s.removeAttribute('aria-invalid')));
+    if (el.id === 'dob') (msg ? shown.setAttribute('aria-invalid', 'true') : shown.removeAttribute('aria-invalid'));
     if (box) {
       const ids = new Set((el.getAttribute('aria-describedby') || '').split(' ').filter(Boolean));
       if (msg) ids.add(box.id); else ids.delete(box.id);
@@ -278,7 +314,7 @@
     setErr(el, msg);
     return !msg;
   }
-  const fields = (root = form) => [...root.querySelectorAll('input:not([type=radio]):not([type=checkbox]), select:not(.dob select), textarea')];
+  const fields = (root = form) => [...root.querySelectorAll('input:not([type=radio]):not([type=checkbox]), select, textarea')];
 
   fields().forEach((el) => {
     el.addEventListener('blur', () => { if (el.value || el.getAttribute('aria-invalid')) check(el); });
@@ -346,7 +382,7 @@
   }
   const complain = (bad) => {
     showAlert(`<strong>${bad.length === 1 ? 'One field needs' : `${bad.length} fields need`} your attention.</strong> Please check the highlighted ${bad.length === 1 ? 'field' : 'fields'} below.`);
-    const el = bad[0].id === 'dob' ? [dd, dm, dy].find((s) => !s.value) || dd : bad[0];
+    const el = bad[0].id === 'dob' ? shown : bad[0];
     el.focus({ preventScroll: true });
     el.closest('.f, .photo-field').scrollIntoView({ block: 'center', behavior: smooth() });
   };

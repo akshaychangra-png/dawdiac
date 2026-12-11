@@ -12,7 +12,7 @@
 <link rel="preload" href="fonts/CormorantGaramond-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/fonts.css">
 <link rel="stylesheet" href="css/style.css?v=foot-1">
-<link rel="stylesheet" href="css/pages.css?v=21">
+<link rel="stylesheet" href="css/pages.css?v=22">
 <link rel="stylesheet" href="css/a11y.css?v=8">
 <script src="js/a11y.js?v=4"></script>
 </head>
@@ -99,7 +99,7 @@
           <div class="f"><label class="lbl" for="first_name">First name <span class="req" aria-hidden="true">*</span></label><input id="first_name" name="first_name" type="text" required autocomplete="given-name" maxlength="60"><p class="err" id="first_name-err"></p></div>
           <div class="f"><label class="lbl" for="surname">Surname <span class="req" aria-hidden="true">*</span></label><input id="surname" name="surname" type="text" required data-msg="Please enter your surname." autocomplete="family-name" maxlength="60"><p class="err" id="surname-err"></p></div>
           <div class="f"><label class="lbl" for="nick_name">Name on badge <span class="opt">(optional)</span></label><input id="nick_name" name="nick_name" type="text" aria-describedby="nick_name-hint" maxlength="40"><p class="hint" id="nick_name-hint">How you would like your name printed, if different.</p><p class="err" id="nick_name-err"></p></div>
-          <div class="f f-dob"><span class="lbl" id="dob-lbl">Date of birth <span class="req" aria-hidden="true">*</span></span><div class="dob" role="group" aria-labelledby="dob-lbl" aria-describedby="dob-hint"><select id="dob_day" aria-label="Day" autocomplete="bday-day"><option value="">Day</option></select><select id="dob_month" aria-label="Month" autocomplete="bday-month"><option value="">Month</option></select><select id="dob_year" aria-label="Year" autocomplete="bday-year"><option value="">Year</option></select></div><input type="hidden" id="dob" name="dob" required data-msg="Please choose your date of birth."><p class="hint" id="dob-hint"></p><p class="err" id="dob-err"></p></div>
+          <div class="f f-dob"><label class="lbl" for="dob_display">Date of birth <span class="req" aria-hidden="true">*</span></label><div class="dob-wrap"><input id="dob_display" type="text" placeholder="DD/MM/YYYY" autocomplete="off" inputmode="numeric" maxlength="10" aria-describedby="dob-hint dob-err"><button type="button" class="dob-btn" aria-label="Open calendar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></button></div><input type="hidden" id="dob" name="dob" required data-msg="Please choose your date of birth."><p class="hint" id="dob-hint"></p><p class="err" id="dob-err"></p></div>
         </div>
       </fieldset>
 
@@ -228,6 +228,8 @@
 
 <script src="js/main.js?v=hero-load" defer></script>
 <script src="js/pages.js?v=9" defer></script>
-<script src="js/register.js?v=6" defer></script>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js" defer></script>
+<script src="https://code.jquery.com/ui/1.14.1/jquery-ui.min.js" defer></script>
+<script src="js/register.js?v=8" defer></script>
 </body>
 </html>

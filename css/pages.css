@@ -742,3 +742,58 @@ main[data-coming-soon] .page-lead { display: none; }
 main[data-coming-soon] .page-hero-copy > :not(.crumbs, .edition, h1, .coming-soon) { display: none; }
 main[data-coming-soon] + .site-footer .foot-landscape { height: clamp(124px, 22vw, 352px); }
 @media (max-width: 760px) { main[data-coming-soon] + .site-footer .foot-landscape { height: 128px; } }
+
+/* ---------- Date of birth: jQuery UI calendar in the DAW theme ---------- */
+.dob-wrap { position: relative; }
+.reg-form #dob_display { padding-right: 54px; }
+.dob-btn {
+  position: absolute; right: 6px; top: 50%; translate: 0 -50%; display: grid; place-items: center; width: 40px; height: 40px;
+  border: 0; border-radius: 10px; background: #eeecfa; color: #4a5bb5; cursor: pointer;
+}
+.dob-btn svg { width: 20px; height: 20px; }
+.dob-btn:hover { background: #e2dff7; }
+.dob-btn:focus-visible { outline: 3px solid var(--apri-500); outline-offset: 2px; }
+.reg-form #dob_display[readonly] { cursor: pointer; background: #fff; }
+
+.ui-helper-hidden-accessible { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+#ui-datepicker-div { display: none; }
+.ui-datepicker {
+  z-index: 60 !important; width: 300px; padding: 14px; margin-top: 8px; border-radius: 18px; background: #fff;
+  border: 1px solid #dcd9f3; box-shadow: 0 24px 48px -20px rgba(38, 49, 94, .45); font: 500 14px/1.2 var(--sans); color: #1f2766;
+}
+.ui-datepicker-header { position: relative; display: flex; align-items: center; justify-content: center; min-height: 40px; margin-bottom: 10px; }
+.ui-datepicker-title { display: flex; gap: 6px; }
+.ui-datepicker select.ui-datepicker-month, .ui-datepicker select.ui-datepicker-year {
+  appearance: none; padding: 8px 26px 8px 10px; border: 1.5px solid #c9cdea; border-radius: 10px; color: #1f2766; font: 700 14px/1 var(--sans);
+  background: #f7f6fd url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234a5bb5' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") right 7px center / 13px no-repeat;
+  cursor: pointer;
+}
+.ui-datepicker select:focus-visible { outline: 3px solid var(--apri-500); outline-offset: 1px; }
+.ui-datepicker-prev, .ui-datepicker-next {
+  position: absolute; top: 50%; translate: 0 -50%; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%;
+  background: #eeecfa; cursor: pointer; overflow: hidden; color: transparent; font-size: 0;
+}
+.ui-datepicker-prev { left: 0; }
+.ui-datepicker-next { right: 0; }
+.ui-datepicker-prev::before, .ui-datepicker-next::before {
+  content: ""; width: 10px; height: 10px; border: solid #4a5bb5; border-width: 0 0 2.5px 2.5px; rotate: 45deg; translate: 2px 0;
+}
+.ui-datepicker-next::before { rotate: -135deg; translate: -2px 0; }
+.ui-datepicker-prev:hover, .ui-datepicker-next:hover { background: #e2dff7; }
+.ui-datepicker-prev.ui-state-disabled, .ui-datepicker-next.ui-state-disabled { opacity: .35; cursor: default; }
+.ui-datepicker-prev span, .ui-datepicker-next span { display: none; }
+.ui-datepicker table { width: 100%; border-collapse: collapse; }
+.ui-datepicker th { padding: 6px 0; font: 700 12px/1 var(--sans); color: #69759f; text-transform: uppercase; letter-spacing: .04em; }
+.ui-datepicker td { padding: 2px; text-align: center; }
+.ui-datepicker td a, .ui-datepicker td span {
+  display: grid; place-items: center; height: 34px; border-radius: 10px; color: #1f2766; text-decoration: none; font-weight: 600;
+}
+.ui-datepicker td a:hover { background: #eeecfa; }
+.ui-datepicker .ui-datepicker-other-month a { color: #a7aecb; }
+.ui-datepicker .ui-state-highlight { box-shadow: inset 0 0 0 1.5px #ef8a4c; }
+.ui-datepicker .ui-state-active, .ui-datepicker td a.ui-state-active:hover { background: #4a5bb5; color: #fff; }
+.ui-datepicker .ui-state-disabled span { color: #c9cdea; }
+.daw-cal { animation: dp-in .16s ease-out; }
+@keyframes dp-in { from { opacity: 0; translate: 0 -4px; } }
+@media (prefers-reduced-motion: reduce) { .daw-cal { animation: none; } }
+@media (max-width: 400px) { .ui-datepicker { width: calc(100vw - 32px); } }
