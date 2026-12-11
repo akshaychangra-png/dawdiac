@@ -11,8 +11,8 @@
 <link rel="preload" href="fonts/Manrope-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/CormorantGaramond-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/fonts.css">
-<link rel="stylesheet" href="css/style.css?v=hero-final">
-<link rel="stylesheet" href="css/pages.css?v=12">
+<link rel="stylesheet" href="css/style.css?v=reg-v4">
+<link rel="stylesheet" href="css/pages.css?v=13">
 <link rel="stylesheet" href="css/a11y.css?v=8">
 <script src="js/a11y.js?v=4"></script>
 </head>
@@ -110,9 +110,9 @@
           <div class="fee-note f-wide" id="fee-note" hidden></div>
           <div class="f f-wide" id="enrollment-field" hidden><label class="lbl" for="enrollment_no">Bar enrolment number <span class="req" aria-hidden="true">*</span></label><input id="enrollment_no" name="enrollment_no" type="text" required aria-describedby="enrollment_no-hint" data-msg="Please enter your Bar enrolment number." maxlength="40"><p class="hint" id="enrollment_no-hint">Required for Senior Advocates and Advocates, for example D/1234/2015.</p><p class="err" id="enrollment_no-err"></p></div>
         </div>
-        <fieldset class="sub" id="empanelled-group"><legend class="lbl">Are you empanelled as an arbitrator? <span class="opt">(optional)</span></legend><div class="pills"><label class="pill"><input type="radio" name="empanelled" value="1"><span>Yes</span></label><label class="pill"><input type="radio" name="empanelled" value="0"><span>No</span></label></div></fieldset>
+        <fieldset class="sub" id="empanelled-group"><legend class="lbl">Are you empanelled as an arbitrator? <span class="opt">(optional)</span></legend><div class="yn"><label class="yn-opt"><input type="radio" name="empanelled" value="1"><span><i aria-hidden="true"></i>Yes</span></label><label class="yn-opt"><input type="radio" name="empanelled" value="0"><span><i aria-hidden="true"></i>No</span></label></div></fieldset>
         <div class="grid" id="empanelled-with-field" hidden><div class="f f-wide"><label class="lbl" for="empanelled_with">Empanelled with <span class="opt">(optional)</span></label><input id="empanelled_with" name="empanelled_with" type="text" aria-describedby="empanelled_with-hint" maxlength="150"><p class="hint" id="empanelled_with-hint">Name of the institution or panel, for example DIAC.</p><p class="err" id="empanelled_with-err"></p></div></div>
-        <fieldset class="sub" id="training_session-group" aria-describedby="training_session-hint"><legend class="lbl">Would you like to attend the training session? <span class="opt">(optional)</span></legend><p class="hint" id="training_session-hint">Details are shared with confirmed registrants once the programme is published.</p><div class="pills"><label class="pill"><input type="radio" name="training_session" value="1"><span>Yes</span></label><label class="pill"><input type="radio" name="training_session" value="0"><span>No</span></label></div></fieldset>
+        <fieldset class="sub" id="training_session-group" aria-describedby="training_session-hint"><legend class="lbl">Would you like to attend the training session? <span class="opt">(optional)</span></legend><p class="hint" id="training_session-hint">Details are shared with confirmed registrants once the programme is published.</p><div class="yn"><label class="yn-opt"><input type="radio" name="training_session" value="1"><span><i aria-hidden="true"></i>Yes</span></label><label class="yn-opt"><input type="radio" name="training_session" value="0"><span><i aria-hidden="true"></i>No</span></label></div></fieldset>
       </fieldset>
 
       <fieldset class="fs">

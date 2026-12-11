@@ -565,3 +565,24 @@ a.chip:hover { background: var(--peri-200); }
 @keyframes map-pulse { from { transform: scale(.6); opacity: 1; } to { transform: scale(2.6); opacity: 0; } }
 .map-home { min-height: 440px; }
 @media (max-width: 760px) { .map-home { min-height: 340px; } .map-pin-label { font-size: 12px; } .map-pin-label strong { font-size: 14px; } }
+
+/* ---------- Yes / No choice pills ---------- */
+.yn { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 12px; }
+.yn-opt { position: relative; cursor: pointer; }
+.yn-opt input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.yn-opt span {
+  display: inline-flex; align-items: center; justify-content: center; gap: 14px;
+  min-width: 150px; min-height: 56px; padding: 0 30px; border-radius: 999px;
+  background: #eceafa; color: #1f2766; font: 700 18px/1 var(--display);
+  transition: background-color .2s, color .2s, box-shadow .2s;
+}
+.yn-opt i { flex: none; width: 20px; height: 20px; border-radius: 50%; border: 2px solid #1f2766; }
+.yn-opt:hover span { background: #e2dff7; }
+.yn-opt input:checked + span { background: #4a5bb5; color: #fff; box-shadow: 0 12px 22px -12px rgba(52, 66, 150, .8); }
+.yn-opt input:checked + span i {
+  border: 0; border-radius: 0; width: 22px; height: 22px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4.5 12.5 5 5L20 7'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.yn-opt input:focus-visible + span { outline: 3px solid var(--apri-500); outline-offset: 3px; }
+@media (max-width: 400px) { .yn-opt { flex: 1; } .yn-opt span { min-width: 0; width: 100%; } }
+@media (prefers-reduced-motion: reduce) { .yn-opt span { transition: none; } }
