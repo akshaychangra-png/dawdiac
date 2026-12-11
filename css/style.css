@@ -1116,3 +1116,8 @@ html.fonts-pending #hero :is(.hero-intro, .hero-copy) { visibility: hidden; }
 html.fonts-pending #hero :is(.hero-intro, .hero-copy) * { animation-play-state: paused !important; }
 /* First paint matches the first animation frame (branches and foreground still hidden). */
 .hero-story .hero-stage { --landscape-in: 0; }
+
+/* The hero opens on its final state: one screen tall, no pinned scroll story. */
+.hero-story { height: auto; }
+.hero-story .hero-stage { position: relative; }
+.hero-intro { display: none; }

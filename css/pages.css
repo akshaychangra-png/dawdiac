@@ -534,3 +534,14 @@ a.chip:hover { background: var(--peri-200); }
   .reg-form, .reg-done { padding: 20px 16px; }
 }
 @media (prefers-reduced-motion: reduce) { .day-box, .pill span, .reg-cta svg { transition: none; } }
+.reg-form [hidden], .reg-layout [hidden] { display: none !important; }
+.fee-note { border-radius: 14px; padding: 14px 18px; background: var(--apri-100); color: #6b3418; font-size: 15px; line-height: 1.5; }
+.same-addr { margin: 0 0 18px; }
+.reg-form .sub + .grid, .reg-form .grid + .sub { margin-top: 18px; }
+.reg-form .fs .grid + .sub, .reg-form .fs > .sub:first-of-type { margin-top: 22px; }
+.reg-id { white-space: nowrap; color: var(--ink-deep); }
+.reg-form input[type=date] { width: 100%; min-height: 50px; padding: 12px 14px; border: 1.5px solid #b9c1de; border-radius: 12px; background: #fff; color: var(--ink-deep); font: 500 16px/1.4 var(--sans); }
+.phone select { flex-basis: 128px; }
+/* Float the section legends so the divider line sits above them, not through them. */
+.fs > legend { float: left; width: 100%; }
+.fs > legend + * { clear: both; }
