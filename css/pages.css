@@ -632,3 +632,36 @@ a.chip:hover { background: var(--peri-200); }
   .ed-go { width: 40px; height: 40px; }
 }
 @media (prefers-reduced-motion: reduce) { .ed-card, .ed-go { transition: none; } .ed-card:hover { transform: none; } }
+
+/* ---------- Map info card (Google's own marker opens the place details) ---------- */
+.map-card {
+  position: absolute; left: 14px; bottom: 28px; z-index: 2; max-width: min(380px, calc(100% - 28px));
+  display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; align-items: start;
+  padding: 16px 18px; border-radius: 16px; background: #fff; color: var(--ink-deep);
+  box-shadow: 0 16px 34px -16px rgba(38, 49, 94, .55);
+}
+.map-card-mark { width: 24px; height: 32px; }
+.map-card-mark svg { display: block; width: 100%; height: 100%; }
+.map-card-text strong { display: block; font: 700 16px/1.25 var(--display); color: #1f2766; }
+.map-card-text span { display: block; margin-top: 4px; font-size: 14px; line-height: 1.4; color: #4a5170; }
+.map-card-btn {
+  grid-column: 2; justify-self: start; display: inline-flex; align-items: center; gap: 8px; margin-top: 8px;
+  padding: 10px 18px; border-radius: 999px; background: #4a5bb5; color: #fff; font: 700 14px/1 var(--display); text-decoration: none;
+  transition: background-color .2s;
+}
+.map-card-btn svg { flex: none; width: 16px; height: 16px; }
+.map-card-btn:hover { background: #3d4da3; }
+.map-card-btn:focus-visible { outline: 3px solid var(--apri-500); outline-offset: 2px; }
+@media (max-width: 760px) {
+  .map[data-map] { min-height: 0; padding-top: 300px; background: #fff; }
+  .map[data-map] iframe { height: 300px; bottom: auto; }
+  .map-card { position: relative; left: auto; bottom: auto; max-width: none; padding: 14px 16px 16px; border-radius: 0; box-shadow: none; }
+  .map-card-text strong { font-size: 15px; }
+  .map-card-text span { font-size: 13px; }
+}
+/* Google's compact phone embed drops the place marker, so draw one at the centre (the embed is centred on DIAC). */
+.map-mobile-pin { display: none; }
+@media (max-width: 760px) {
+  .map-mobile-pin { display: block; position: absolute; left: 50%; top: 150px; z-index: 2; width: 26px; height: 35px; translate: -50% -100%; pointer-events: none; filter: drop-shadow(0 4px 6px rgba(38, 49, 94, .35)); }
+  .map-mobile-pin svg { display: block; width: 100%; height: 100%; }
+}
