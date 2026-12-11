@@ -375,3 +375,52 @@ a.chip:hover { background: var(--peri-200); }
 /* Long button labels wrap instead of overflowing narrow screens. */
 @media (max-width: 760px) { .btn-row .btn { white-space: normal; max-width: 100%; text-align: center; height: auto; } }
 @media (max-width: 360px) { .foot-links-2 { column-gap: 12px; } .foot-links-2 a { overflow-wrap: anywhere; } }
+
+/* ---------- DIAC photo carousel ---------- */
+.diac-carousel { position: relative; }
+.dc-track {
+  display: grid; grid-auto-flow: column; grid-auto-columns: 100%;
+  overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
+  border-radius: var(--radius-md); scrollbar-width: none;
+  box-shadow: 0 24px 50px -30px rgba(38, 49, 94, .45);
+}
+.dc-track::-webkit-scrollbar { display: none; }
+.dc-track:focus-visible { outline: 3px solid var(--apri-500); outline-offset: 4px; }
+.dc-slide { position: relative; scroll-snap-align: start; scroll-snap-stop: always; }
+.dc-slide img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 0; }
+.dc-cap {
+  position: absolute; inset: auto 0 0; padding: 44px 18px 16px; padding-right: 190px;
+  font: 600 14px/1.35 var(--sans); color: #fff;
+  background: linear-gradient(transparent, rgba(20, 26, 52, .72));
+}
+.dc-bar {
+  position: absolute; right: 12px; bottom: 50px; display: flex; align-items: center; gap: 6px;
+  padding: 4px; border-radius: 999px; background: rgba(255, 255, 255, .94);
+  box-shadow: 0 8px 22px -10px rgba(38, 49, 94, .5);
+}
+.dc-btn {
+  display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 50%;
+  background: var(--peri-700); color: #fff; cursor: pointer; transition: background-color .2s;
+}
+.dc-btn svg { width: 18px; height: 18px; }
+.dc-btn:hover { background: var(--ink-deep); }
+.dc-btn:focus-visible { outline: 3px solid var(--apri-500); outline-offset: 2px; }
+.dc-play { background: var(--surface-soft); color: var(--peri-700); }
+.dc-play:hover { background: var(--peri-200); }
+.dc-play .i-play, .dc-play.is-paused .i-pause { display: none; }
+.dc-play.is-paused .i-play { display: block; }
+.dc-count { min-width: 3.6em; text-align: center; font: 700 13px/1 var(--sans); color: var(--ink-deep); }
+.dc-dots { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; margin-top: 12px; }
+.dc-dot {
+  width: 24px; height: 24px; padding: 0; border: 0; background: none; cursor: pointer; display: grid; place-items: center;
+}
+.dc-dot::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--peri-200); transition: width .25s, background-color .25s; }
+.dc-dot[aria-current="true"]::before { width: 20px; border-radius: 4px; background: var(--apri-600); }
+.dc-dot:focus-visible { outline: 2px solid var(--apri-500); border-radius: 6px; }
+@media (max-width: 760px) {
+  .dc-cap { padding: 36px 14px 14px; font-size: 13px; }
+  .dc-bar { position: static; width: max-content; margin: 14px auto 0; }
+  .dc-dots { margin-top: 8px; gap: 0; }
+  .dc-dot { width: 22px; }
+}
+@media (prefers-reduced-motion: reduce) { .dc-dot::before { transition: none; } }
