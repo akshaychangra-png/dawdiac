@@ -75,14 +75,49 @@
       }
       hero.classList.add('hero-panorama-moving');
     }
-    // Final values for the layout variables the hero styles read.
-    [['--intro', 0], ['--copy', 1], ['--copy-y', '0px'], ['--description', 1], ['--actions', 1], ['--actions-y', '0px'],
-      ['--landscape-in', 1], ['--back-y', '0px'], ['--mid-y', '0px'], ['--front-y', '0px'], ['--court-settle', '5px']]
-      .forEach(([name, value]) => stage.style.setProperty(name, value));
-    hero.querySelectorAll('.mon').forEach((monument) => {
-      monument.style.setProperty('--rise', 1);
-      monument.style.setProperty('--rise-y', '0px');
-    });
+    const stageVars = (current) => {
+      const smooth = (v, a, b) => { const t = Math.max(0, Math.min(1, (v - a) / (b - a))); return t * t * (3 - 2 * t); };
+      const copyIn = smooth(current, 0.48, 0.69);
+      const descriptionIn = smooth(current, 0.66, 0.83);
+      const actionsIn = smooth(current, 0.83, 1);
+      const depth = smooth(current, 0.02, 0.58);
+      [['--intro', 0], ['--copy', copyIn], ['--copy-y', `${24 * (1 - copyIn)}px`], ['--description', descriptionIn],
+        ['--actions', actionsIn], ['--actions-y', `${18 * (1 - actionsIn)}px`], ['--landscape-in', smooth(current, 0.06, 0.36)],
+        ['--back-y', `${24 * (1 - depth)}px`], ['--mid-y', `${38 * (1 - depth)}px`], ['--front-y', `${15 * (1 - depth)}px`],
+        ['--court-settle', `${5 * smooth(current, 0.5, 0.73)}px`]]
+        .forEach(([name, value]) => stage.style.setProperty(name, value));
+      hero.querySelectorAll('.mon').forEach((monument) => {
+        const order = Number(monument.style.getPropertyValue('--order')) || 0;
+        const rise = smooth(current, 0.12 + order * 0.028, 0.46 + order * 0.028);
+        monument.style.setProperty('--rise', rise);
+        monument.style.setProperty('--rise-y', `${92 * (1 - rise)}px`);
+      });
+    };
+    // The monuments rise and the title appears once on load (about 3.4 s), then the hero
+    // rests on its final state. Nothing waits for a scroll and nothing holds the page.
+    const FROM = 0.1;
+    const DURATION = 3400;
+    if (reduce || !hero.classList.contains('hero-story')) {
+      stageVars(1);
+    } else {
+      stageVars(FROM);
+      const play = () => {
+        const start = performance.now();
+        const tick = (now) => {
+          const p = Math.min(1, (now - start) / DURATION);
+          stageVars(FROM + (1 - FROM) * p);
+          if (p < 1) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      };
+      // Start once the hero fonts are in (the font gate shows the hero then), at the latest after 2.5 s.
+      const waitFonts = () => {
+        if (!doc.classList.contains('fonts-pending')) return play();
+        const mo = new MutationObserver(() => { if (!doc.classList.contains('fonts-pending')) { mo.disconnect(); play(); } });
+        mo.observe(doc, { attributes: true, attributeFilter: ['class'] });
+      };
+      waitFonts();
+    }
     if (next) {
       next.hidden = false;
       next.setAttribute('aria-label', 'Continue to event details');
