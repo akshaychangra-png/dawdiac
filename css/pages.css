@@ -240,7 +240,7 @@ a.chip:hover { background: var(--peri-200); }
 @media (max-width: 600px) { .lightbox { padding: 60px 8px; } .lb-prev, .lb-next { top: auto; bottom: 10px; translate: none; } }
 
 /* ---------- Video library ---------- */
-.videos { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 24px 20px; }
+.videos { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); gap: 24px 20px; }
 .video {
   display: flex; flex-direction: column; border-radius: var(--radius-md); overflow: hidden; background: #fff;
   box-shadow: 0 1px 0 var(--peri-200), 0 20px 40px -32px rgba(38, 49, 94, .35);
@@ -372,3 +372,6 @@ a.chip:hover { background: var(--peri-200); }
 /* ---------- Footer columns on all pages ---------- */
 .foot-links-2 { columns: 2; column-gap: 24px; }
 .foot-links-2 li { break-inside: avoid; }
+/* Long button labels wrap instead of overflowing narrow screens. */
+@media (max-width: 760px) { .btn-row .btn { white-space: normal; max-width: 100%; text-align: center; height: auto; } }
+@media (max-width: 360px) { .foot-links-2 { column-gap: 12px; } .foot-links-2 a { overflow-wrap: anywhere; } }

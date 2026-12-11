@@ -53,7 +53,9 @@ h2 {
 h3 { font: 700 22px/1.2 var(--display); color: var(--ink-deep); }
 p { margin: 0 0 14px; }
 
-.wrap { width: min(1180px, 100% - 2 * max(5vw, 20px)); margin-inline: auto; }
+/* Page container (.wrap; .container is an alias): 1328px max, 15px side padding, 30px on mobile. */
+.wrap, .container { width: 100%; max-width: 1328px; margin: 0 auto; padding-inline: 15px; }
+@media (max-width: 760px) { .wrap, .container { padding-inline: 30px; } }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 .skip { position: absolute; left: -999px; top: 8px; z-index: 100; background: var(--peri-700); color: #fff; padding: 10px 16px; border-radius: 999px; }
 .skip:focus { left: 12px; }
