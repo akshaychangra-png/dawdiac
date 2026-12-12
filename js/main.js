@@ -2,6 +2,50 @@
 (() => {
   const doc = document.documentElement;
   doc.classList.add('js');
+
+  /* Design review changes (formerly the Version 6 preview), now the only design. */
+  const isV6 = doc.classList.contains('v6');
+  if (isV6) {
+    // Previous editions as a timeline: pick a year, the photos above change.
+    const tl = document.querySelector('[data-v6-timeline]');
+    if (tl) {
+      const links = { 2023: ['https://dhcdiac.nic.in/daw/', 'DAW 2023'], 2024: ['https://daw.ind.in/2024/', 'DAW 2024'], 2025: ['https://daw.ind.in/', 'DAW 2025'] };
+      const tabs = [...tl.querySelectorAll('.tl-year')];
+      const link = tl.querySelector('[data-tl-link]');
+      const pick = (tab, focus) => {
+        tabs.forEach((t) => {
+          const on = t === tab;
+          t.setAttribute('aria-selected', on);
+          t.tabIndex = on ? 0 : -1;
+          document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+        });
+        const y = tab.querySelector('b').textContent;
+        link.href = links[y][0];
+        link.firstChild.textContent = `Visit the ${links[y][1]} website`;
+        if (focus) tab.focus();
+      };
+      tabs.forEach((t, i) => {
+        t.addEventListener('click', () => pick(t));
+        t.addEventListener('keydown', (e) => {
+          const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+          if (d) { e.preventDefault(); pick(tabs[(i + d + tabs.length) % tabs.length], true); }
+        });
+      });
+      pick(tabs.find((t) => t.getAttribute('aria-selected') === 'true'));
+    }
+    // Previous editions: each year's photos drift slowly in a loop.
+    document.querySelectorAll('.tl-set').forEach((set) => {
+      const imgs = [...set.querySelectorAll(':scope > img')];
+      if (imgs.length < 2) return;
+      const track = document.createElement('div');
+      track.className = 'tl-track';
+      imgs.forEach((img) => track.appendChild(img));
+      imgs.forEach((img) => { const c = img.cloneNode(); c.alt = ''; c.setAttribute('aria-hidden', 'true'); track.appendChild(c); });
+      track.style.setProperty('--n', imgs.length);
+      set.classList.add('tl-marquee');
+      set.appendChild(track);
+    });
+  }
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches || doc.classList.contains('a11y-still');
 
   /* Header: solid background once the page scrolls */
@@ -55,213 +99,77 @@
     sections.forEach((s) => navObserver.observe(s));
   }
 
-  /* Temporary homepage design selector. */
-  const hero = document.getElementById('hero');
-  const heroOptions = hero?.querySelector('.hero-options');
-  if (heroOptions) {
-    const requestedVersion = new URLSearchParams(location.search).get('hero');
-    const version = ['1', '2', '3', '4', '5'].includes(requestedVersion) ? requestedVersion : '2';
-    hero.dataset.heroVersion = version;
-    heroOptions.querySelector(`a[href="?hero=${version}"]`).setAttribute('aria-current', 'true');
-    heroOptions.querySelector('.hero-option-label').textContent = `V${version}`;
-    heroOptions.querySelector('summary').setAttribute('aria-label', `Choose hero version, Version ${version} selected`);
-    heroOptions.hidden = false;
+  /* Homepage hero: the live flight across Delhi. */
+  const flight = document.querySelector('#hero .hero-flight');
+  if (flight) startHeroFlight(flight);
 
-    if (version === '1') {
-      hero.querySelector('.hero-copy').before(document.getElementById('hero-editorial-backdrop').content.cloneNode(true));
-      hero.querySelector('.photo-hero-visual').replaceWith(document.getElementById('hero-editorial-highlights').content.cloneNode(true));
-    } else if (version === '3') {
-      hero.classList.remove('photo-hero');
-      if (!reduce && !matchMedia('(max-height: 520px) and (orientation: landscape)').matches) {
-        hero.classList.add('hero-story');
-      }
-      hero.querySelector('.photo-hero-visual').replaceWith(document.getElementById('hero-live-visual').content.cloneNode(true));
-      playLiveHero(hero);
-    } else if (version === '4') {
-      hero.querySelector('.photo-hero-visual').replaceWith(document.getElementById('hero-collage').content.cloneNode(true));
-      enablePhotoGlobe(hero.querySelector('.hero-collage-scene'));
-    } else if (version === '5') {
-      hero.querySelector('.photo-hero-visual').replaceWith(document.getElementById('hero-photo-lanes').content.cloneNode(true));
-      hero.querySelectorAll('.hero-photo-lane-track').forEach((track) => {
-        const repeat = track.firstElementChild.cloneNode(true);
-        repeat.setAttribute('aria-hidden', 'true');
-        track.append(repeat);
-      });
-    } else {
-      const photoTrack = hero.querySelector('.photo-hero-track');
-      const repeat = photoTrack.firstElementChild.cloneNode(true);
-      repeat.setAttribute('aria-hidden', 'true');
-      photoTrack.append(repeat);
-      photoTrack.classList.add('is-looping');
-    }
+  /* Version 6: a live, layered flight across Delhi built from the site's own drawings. */
+  function startHeroFlight(scene) {
+    const clouds = scene.querySelector('.fl-clouds');
+    if (clouds) scene.parentElement.prepend(clouds);
+    const toggle = scene.querySelector('.hero-video-toggle');
+    const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches || doc.classList.contains('a11y-still');
+    let paused = still();
+    let offscreen = false;
+    const sync = () => {
+      scene.classList.toggle('is-paused', paused || offscreen);
+      toggle.classList.toggle('is-paused', paused);
+      toggle.setAttribute('aria-label', paused ? 'Play animation' : 'Pause animation');
+    };
+    toggle.addEventListener('click', () => { paused = !paused; sync(); });
+    // Stop Animations in the accessibility menu pauses it too.
+    new MutationObserver(() => { if (still() && !paused) { paused = true; sync(); } }).observe(doc, { attributes: true, attributeFilter: ['class'] });
+    const syncClouds = () => clouds?.classList.toggle('is-paused', scene.classList.contains('is-paused'));
+    new MutationObserver(syncClouds).observe(scene, { attributes: true, attributeFilter: ['class'] });
+    // Rest while the hero is off screen.
+    new IntersectionObserver(([e]) => { offscreen = !e.isIntersecting; sync(); }).observe(scene);
+    sync();
+    if (!paused) playFlightIntro(scene);
   }
 
-  function enablePhotoGlobe(globe) {
-    const featured = globe.querySelector('.hero-globe-feature');
-    const cards = [...globe.querySelectorAll('.hero-collage-stack img')];
-    const equator = cards.slice(0, 12);
-    cards.forEach((card) => {
-      card.addEventListener('error', () => {
-        const retryUrl = new URL(card.src);
-        retryUrl.searchParams.set('retry', '1');
-        card.src = retryUrl.href;
-      }, { once: true });
+  /* First load: the scene rises into place the way the earlier version 3 hero did
+     (same 3.4 s timeline, smoothstep easing, layer depths and staggered monument rise),
+     then the flight starts moving from exactly where it rests, so there is no jump. */
+  function playFlightIntro(scene) {
+    const smooth = (v, a, b) => { const t = Math.max(0, Math.min(1, (v - a) / (b - a))); return t * t * (3 - 2 * t); };
+    const layers = [['.fl-far', 24], ['.fl-main', 38], ['.fl-front', 15]]
+      .map(([sel, y]) => [scene.querySelector(sel), y]).filter(([el]) => el);
+    const items = [];
+    scene.querySelectorAll('.fl-main .fl-panel').forEach((panel) => {
+      [...panel.querySelectorAll('.fl-item')]
+        .sort((a, b) => parseFloat(a.style.left) - parseFloat(b.style.left))
+        .forEach((item, order) => items.push([item, order]));
     });
-    const anglePerPhoto = 360 / equator.length;
-    let featuredIndex = 0;
-    let featuredAnimation;
-    let pitch = 0;
-    let yaw = 0;
-    let drag = null;
-    const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
-    const motionEnabled = () => !motionPreference.matches && !doc.classList.contains('a11y-still');
-    let spinFrame;
-    let previousTime;
-    let coastVelocity = 0;
-    const rotate = (horizontal, vertical) => {
-      yaw = (yaw + horizontal) % 360;
-      pitch = Math.max(-32, Math.min(32, pitch + vertical));
-      globe.style.setProperty('--globe-yaw', `${yaw}deg`);
-      globe.style.setProperty('--globe-pitch', `${pitch}deg`);
-      const index = (Math.round(-yaw / anglePerPhoto) + equator.length) % equator.length;
-      if (index !== featuredIndex) {
-        featuredIndex = index;
-        featured.src = equator[index].src;
-        featured.alt = equator[index].alt;
-        featuredAnimation?.cancel();
-        if (motionEnabled()) {
-          featuredAnimation = featured.animate([
-            { transform: 'translate(-50%, -50%) scale(0.91)', opacity: 0.72 },
-            { transform: 'translate(-50%, -50%) scale(1.035)', opacity: 1, offset: 0.68 },
-            { transform: 'translate(-50%, -50%) scale(1)', opacity: 1 }
-          ], { duration: 340, easing: 'cubic-bezier(.2,.65,.3,1)' });
-        }
-      }
-    };
-
-    const spin = (now) => {
-      const elapsed = previousTime === undefined ? 0 : Math.min(32, now - previousTime);
-      previousTime = now;
-      if (motionEnabled() && !drag && !globe.matches(':focus-visible')) {
-        rotate((0.0035 + coastVelocity) * elapsed, 0);
-        coastVelocity *= Math.exp(-elapsed / 165);
-      }
-      spinFrame = requestAnimationFrame(spin);
-    };
-
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(([entry]) => {
-        cancelAnimationFrame(spinFrame);
-        previousTime = undefined;
-        if (entry.isIntersecting) spinFrame = requestAnimationFrame(spin);
-      }).observe(globe);
-    } else {
-      spinFrame = requestAnimationFrame(spin);
-    }
-
-    globe.addEventListener('pointerdown', (event) => {
-      if (event.button !== 0 || drag) return;
-      coastVelocity = 0;
-      drag = { id: event.pointerId, x: event.clientX, y: event.clientY, time: event.timeStamp, velocity: 0 };
-      globe.setPointerCapture(event.pointerId);
-      globe.classList.add('is-dragging');
-    });
-    globe.addEventListener('pointermove', (event) => {
-      if (drag?.id !== event.pointerId) return;
-      const sensitivity = 180 / globe.clientWidth;
-      const horizontal = (event.clientX - drag.x) * sensitivity;
-      drag.velocity = horizontal / Math.max(10, event.timeStamp - drag.time);
-      drag.time = event.timeStamp;
-      rotate(horizontal, (drag.y - event.clientY) * sensitivity);
-      drag.x = event.clientX;
-      drag.y = event.clientY;
-    });
-    globe.addEventListener('lostpointercapture', (event) => {
-      if (drag?.id !== event.pointerId) return;
-      if (motionEnabled() && event.timeStamp - drag.time < 85) {
-        coastVelocity = Math.max(-0.35, Math.min(0.35, drag.velocity));
-      }
-      drag = null;
-      globe.classList.remove('is-dragging');
-    });
-
-    const directions = { ArrowLeft: [-15, 0], ArrowRight: [15, 0], ArrowUp: [0, -12], ArrowDown: [0, 12] };
-    globe.addEventListener('keydown', (event) => {
-      const direction = directions[event.key];
-      if (!direction) return;
-      event.preventDefault();
-      rotate(...direction);
-    });
-  }
-
-  function playLiveHero(hero) {
-    const stage = hero.querySelector('.hero-stage');
-    const next = hero.querySelector('.hero-next');
-    doc.classList.remove('hero-lock');
-    if (!reduce) {
-      hero.querySelectorAll('.panorama-track').forEach((track) => {
-        const repeatedPanel = track.firstElementChild.cloneNode(true);
-        repeatedPanel.setAttribute('aria-hidden', 'true');
-        track.append(repeatedPanel);
-      });
-      const birds = hero.querySelector('.skyline-birds');
-      if (birds) {
-        const followingBirds = birds.cloneNode(true);
-        followingBirds.classList.add('skyline-birds-following');
-        birds.after(followingBirds);
-      }
-      hero.classList.add('hero-panorama-moving');
-    }
-    const stageVars = (current) => {
-      const smooth = (v, a, b) => { const t = Math.max(0, Math.min(1, (v - a) / (b - a))); return t * t * (3 - 2 * t); };
-      const copyIn = smooth(current, 0.48, 0.69);
-      const descriptionIn = smooth(current, 0.66, 0.83);
-      const actionsIn = smooth(current, 0.83, 1);
-      const depth = smooth(current, 0.02, 0.58);
-      [['--intro', 0], ['--copy', copyIn], ['--copy-y', `${24 * (1 - copyIn)}px`], ['--description', descriptionIn],
-        ['--actions', actionsIn], ['--actions-y', `${18 * (1 - actionsIn)}px`], ['--landscape-in', smooth(current, 0.06, 0.36)],
-        ['--back-y', `${24 * (1 - depth)}px`], ['--mid-y', `${38 * (1 - depth)}px`], ['--front-y', `${15 * (1 - depth)}px`],
-        ['--court-settle', `${5 * smooth(current, 0.5, 0.73)}px`]]
-        .forEach(([name, value]) => stage.style.setProperty(name, value));
-      hero.querySelectorAll('.mon').forEach((monument) => {
-        const order = Number(monument.style.getPropertyValue('--order')) || 0;
-        const rise = smooth(current, 0.12 + order * 0.028, 0.46 + order * 0.028);
-        monument.style.setProperty('--rise', rise);
-        monument.style.setProperty('--rise-y', `${92 * (1 - rise)}px`);
-      });
-    };
-    // The monuments rise and the title appears once on load (about 3.4 s), then the hero
-    // rests on its final state. Nothing waits for a scroll and nothing holds the page.
     const FROM = 0.1;
     const DURATION = 3400;
-    if (reduce || !hero.classList.contains('hero-story')) {
-      stageVars(1);
-    } else {
-      stageVars(FROM);
-      const play = () => {
-        const start = performance.now();
-        const tick = (now) => {
-          const p = Math.min(1, (now - start) / DURATION);
-          stageVars(FROM + (1 - FROM) * p);
-          if (p < 1) requestAnimationFrame(tick);
-        };
-        requestAnimationFrame(tick);
-      };
-      // Start once the hero fonts are in (the font gate shows the hero then), at the latest after 2.5 s.
-      const waitFonts = () => {
-        if (!doc.classList.contains('fonts-pending')) return play();
-        const mo = new MutationObserver(() => { if (!doc.classList.contains('fonts-pending')) { mo.disconnect(); play(); } });
-        mo.observe(doc, { attributes: true, attributeFilter: ['class'] });
-      };
-      waitFonts();
-    }
-    if (next) {
-      next.hidden = false;
-      next.setAttribute('aria-label', 'Continue to event details');
-      next.addEventListener('click', () => {
-        document.querySelector('.regbar').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+    const frame = (current) => {
+      const depth = smooth(current, 0.02, 0.58);
+      const landscape = smooth(current, 0.06, 0.36);
+      layers.forEach(([el, y]) => {
+        el.style.translate = `0 ${(y * (1 - depth)).toFixed(2)}px`;
+        el.style.opacity = landscape.toFixed(3);
       });
-    }
+      items.forEach(([item, order]) => {
+        const rise = smooth(current, 0.12 + order * 0.028, 0.46 + order * 0.028);
+        item.style.translate = `0 ${(92 * (1 - rise)).toFixed(2)}px`;
+        item.style.opacity = rise.toFixed(3);
+      });
+    };
+    const finish = () => {
+      layers.forEach(([el]) => { el.style.translate = ''; el.style.opacity = ''; });
+      items.forEach(([item]) => { item.style.translate = ''; item.style.opacity = ''; });
+      scene.classList.remove('fl-intro');
+    };
+    scene.classList.add('fl-intro');
+    frame(FROM);
+    const start = performance.now();
+    const tick = (now) => {
+      const p = Math.min(1, (now - start) / DURATION);
+      if (doc.classList.contains('a11y-still')) return finish();
+      frame(FROM + (1 - FROM) * p);
+      if (p < 1) requestAnimationFrame(tick); else finish();
+    };
+    requestAnimationFrame(tick);
   }
 
   /* Countdown to the opening day (25 February 2027, India Standard Time) */

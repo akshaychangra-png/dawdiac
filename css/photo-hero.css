@@ -457,3 +457,64 @@ html.a11y-still .hero-photo-lane-track { animation: none; }
   }
   .photo-hero[data-hero-version="5"] .hero-copy h1 { font-size: clamp(27px, 8vw, 54px); }
 }
+
+/* ---------- Version 6: live flight across Delhi, built from the site's drawings ---------- */
+.photo-hero[data-hero-version="6"] { background: #fff; }
+.photo-hero[data-hero-version="6"] .hero-stage { position: relative; isolation: isolate; }
+.photo-hero[data-hero-version="6"] .hero-copy { position: relative; z-index: 2; text-align: center; }
+.hero-flight {
+  position: absolute; inset: auto 0 0; z-index: 0;
+  height: clamp(240px, 50svh, 580px);
+  overflow: hidden; container-type: size;
+}
+.fl-layer { position: absolute; inset: 0; }
+.fl-track {
+  display: flex; height: 100%; width: max-content;
+  animation: fl-pan var(--fl-dur) linear infinite;
+  will-change: transform;
+}
+.fl-panel { position: relative; flex: none; height: 100%; width: 533.34cqh; }
+.fl-far { --fl-dur: 150s; }
+.fl-main { --fl-dur: 70s; }
+.fl-front { --fl-dur: 38s; }
+.fl-far .fl-track { animation-delay: -40s; }
+.fl-front .fl-track { animation-delay: -12s; }
+@keyframes fl-pan { to { transform: translateX(-50%); } }
+.fl-ground { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.fl-item { position: absolute; display: block; height: auto; }
+.fl-cypress { display: block; }
+
+.fl-birds {
+  position: absolute; z-index: 1; left: 30%; top: 16%;
+  width: clamp(80px, 22cqh, 150px);
+  animation: fl-bob 5.5s ease-in-out infinite;
+}
+.fl-birds svg { display: block; width: 100%; overflow: visible; }
+.fl-birds .wing { animation: flap .95s ease-in-out infinite; animation-delay: var(--d, 0s); }
+@keyframes fl-bob {
+  0%, 100% { transform: translate(0, 0); }
+  30% { transform: translate(14cqh, -3cqh); }
+  65% { transform: translate(6cqh, 2cqh); }
+}
+.hero-flight.is-paused .fl-track,
+.hero-flight.is-paused .fl-birds,
+.hero-flight.is-paused .wing { animation-play-state: paused; }
+
+.hero-video-toggle {
+  position: absolute; left: clamp(14px, 2.5vw, 32px); bottom: clamp(14px, 3vw, 32px); z-index: 3;
+  display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%;
+  background: rgba(255, 255, 255, .92); color: var(--peri-700, #4a5bb5); cursor: pointer;
+  box-shadow: 0 8px 22px -10px rgba(38, 49, 94, .5);
+}
+.hero-video-toggle svg { width: 18px; height: 18px; }
+.hero-video-toggle .i-play, .hero-video-toggle.is-paused .i-pause { display: none; }
+.hero-video-toggle.is-paused .i-play { display: block; }
+.hero-video-toggle:hover { background: #fff; }
+.hero-video-toggle:focus-visible { outline: 3px solid var(--apri-500); outline-offset: 3px; }
+
+@media (max-width: 760px) {
+  /* Phones: text first, then the scene as a band underneath. */
+  .photo-hero[data-hero-version="6"] .hero-stage { min-height: 0; }
+  .hero-flight { position: relative; inset: auto; height: clamp(230px, 64vw, 320px); margin-top: 10px; }
+  .hero-video-toggle { width: 40px; height: 40px; left: 12px; bottom: 12px; }
+}

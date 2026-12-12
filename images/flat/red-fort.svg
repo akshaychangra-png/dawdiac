@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 300">
+<rect x='0' y='210' width='520' height='90' fill='#E0845A'/>
+<rect x='0' y='200' width='12' height='12' fill='#E0845A'/>
+<rect x='22' y='200' width='12' height='12' fill='#E0845A'/>
+<rect x='44' y='200' width='12' height='12' fill='#E0845A'/>
+<rect x='66' y='200' width='12' height='12' fill='#E0845A'/>
+<rect x='88' y='200' width='12' height='12' fill='#E0845A'/>
+<rect x='110' y='200' width='12' height='12' fill='#E0845A'/>
+<rect x='128' y='200' width='12' height='12' fill='#E0845A'/>
+<rect x='380' y='200' width='12' height='12' fill='#E0845A'/>
+<rect x='402' y='200' width='12' height='12' fill='#E0845A'/>
+<rect x='424' y='200' width='12' height='12' fill='#E0845A'/>
+<rect x='446' y='200' width='12' height='12' fill='#E0845A'/>
+<rect x='468' y='200' width='12' height='12' fill='#E0845A'/>
+<rect x='490' y='200' width='12' height='12' fill='#E0845A'/>
+<rect x='508' y='200' width='12' height='12' fill='#E0845A'/>
+<rect x='0' y='228' width='520' height='6' fill='#EBB47E'/>
+<rect x='150' y='110' width='60' height='190' fill='#E0845A'/><rect x='146' y='104' width='68' height='8' fill='#EBB47E'/><rect x='150' y='160' width='60' height='6' fill='#EBB47E'/><rect x='150' y='236' width='60' height='6' fill='#EBB47E'/>
+<path d='M172 150 V134 Q180 126 188 134 V150Z' fill='#687096'/>
+<path d='M172 208 V192 Q180 184 188 192 V208Z' fill='#687096'/>
+<path d='M172 280 V264 Q180 256 188 264 V280Z' fill='#687096'/>
+<rect x='144' y='96' width='72' height='8' fill='#F5E6D0'/>
+<rect x='150' y='62' width='4' height='34' fill='#F5E6D0'/>
+<rect x='166' y='62' width='4' height='34' fill='#F5E6D0'/>
+<rect x='190' y='62' width='4' height='34' fill='#F5E6D0'/>
+<rect x='206' y='62' width='4' height='34' fill='#F5E6D0'/>
+<rect x='142' y='56' width='76' height='7' fill='#F5E6D0'/><path d='M152 56 A28 26 0 0 1 208 56Z' fill='#F5E6D0'/><rect x='179' y='20' width='2' height='12' fill='#F5E6D0'/>
+<rect x='310' y='110' width='60' height='190' fill='#E0845A'/><rect x='306' y='104' width='68' height='8' fill='#EBB47E'/><rect x='310' y='160' width='60' height='6' fill='#EBB47E'/><rect x='310' y='236' width='60' height='6' fill='#EBB47E'/>
+<path d='M332 150 V134 Q340 126 348 134 V150Z' fill='#687096'/>
+<path d='M332 208 V192 Q340 184 348 192 V208Z' fill='#687096'/>
+<path d='M332 280 V264 Q340 256 348 264 V280Z' fill='#687096'/>
+<rect x='304' y='96' width='72' height='8' fill='#F5E6D0'/>
+<rect x='310' y='62' width='4' height='34' fill='#F5E6D0'/>
+<rect x='326' y='62' width='4' height='34' fill='#F5E6D0'/>
+<rect x='350' y='62' width='4' height='34' fill='#F5E6D0'/>
+<rect x='366' y='62' width='4' height='34' fill='#F5E6D0'/>
+<rect x='302' y='56' width='76' height='7' fill='#F5E6D0'/><path d='M312 56 A28 26 0 0 1 368 56Z' fill='#F5E6D0'/><rect x='339' y='20' width='2' height='12' fill='#F5E6D0'/>
+<rect x='210' y='112' width='100' height='188' fill='#E0845A'/><rect x='210' y='96' width='100' height='44' fill='#EBB47E'/><rect x='210' y='150' width='100' height='6' fill='#EBB47E'/>
+<rect x='214' y='86' width='12' height='12' fill='#EBB47E'/>
+<rect x='230' y='86' width='12' height='12' fill='#EBB47E'/>
+<rect x='246' y='86' width='12' height='12' fill='#EBB47E'/>
+<rect x='262' y='86' width='12' height='12' fill='#EBB47E'/>
+<rect x='278' y='86' width='12' height='12' fill='#EBB47E'/>
+<rect x='294' y='86' width='12' height='12' fill='#EBB47E'/>
+<path d='M220 86 a7 7 0 0 1 14 0Z' fill='#F5E6D0'/>
+<path d='M238 86 a7 7 0 0 1 14 0Z' fill='#F5E6D0'/>
+<path d='M274 86 a7 7 0 0 1 14 0Z' fill='#F5E6D0'/>
+<path d='M292 86 a7 7 0 0 1 14 0Z' fill='#F5E6D0'/>
+<path d='M244 96 A16 16 0 0 1 276 96Z' fill='#EBB47E'/><rect x='258.5' y='30' width='3' height='60' fill='#687096'/><path d='M261 30 L292 38 L261 46Z' fill='#E0845A'/>
+<path d='M226 300 V226 Q226 196 260 184 Q294 196 294 226 V300Z' fill='#EBB47E'/><path d='M238 300 V232 Q238 208 260 198 Q282 208 282 232 V300Z' fill='#687096'/><path d='M248 300 a12 12 0 0 1 24 0Z' fill='#F5E6D0'/>
+<path d='M40 300 V266 a10 10 0 0 1 20 0 V300Z' fill='#EBB47E'/><path d='M45 300 V270 a5 5 0 0 1 10 0 V300Z' fill='#687096'/>
+<path d='M76 300 V266 a10 10 0 0 1 20 0 V300Z' fill='#EBB47E'/><path d='M81 300 V270 a5 5 0 0 1 10 0 V300Z' fill='#687096'/>
+<path d='M430 300 V266 a10 10 0 0 1 20 0 V300Z' fill='#EBB47E'/><path d='M435 300 V270 a5 5 0 0 1 10 0 V300Z' fill='#687096'/>
+<path d='M466 300 V266 a10 10 0 0 1 20 0 V300Z' fill='#EBB47E'/><path d='M471 300 V270 a5 5 0 0 1 10 0 V300Z' fill='#687096'/>
+</svg>
