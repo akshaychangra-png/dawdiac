@@ -5,7 +5,6 @@ html:not(.v6) .v6-only { display: none !important; }
 html.v6 .v6-hide { display: none !important; }
 
 /* Flat art only: hide leftover realistic pieces until the script swaps them. */
-html.v6 img[src*="images/monuments/"],
 html.v6 img.v6-gone { visibility: hidden; }
 
 /* ---------- Header: a clear blue bar with the DIAC logo first ---------- */
@@ -533,3 +532,60 @@ html.v6 .pt-has-quote.is-open .pt-text, html.v6 .pt-has-quote:focus-visible .pt-
 html.v6 .oc-mini .oc-faces { grid-template-columns: repeat(6, 1fr); max-width: 1180px; }
 @media (max-width: 1100px) { html.v6 .oc-mini .oc-faces { grid-template-columns: repeat(3, 1fr); max-width: 720px; } }
 @media (max-width: 560px) { html.v6 .oc-mini .oc-faces { grid-template-columns: repeat(2, 1fr); max-width: 460px; } }
+
+/* Contact page */
+html.v6 .ci-band { padding-bottom: 0; }
+html.v6 .ci-facts { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(14px, 2vw, 24px); }
+html.v6 .ci-fact { background: #fff; padding: 24px 22px 22px; border-top: 4px solid var(--apri-500, #EFA37A); box-shadow: 0 1px 0 var(--peri-200, #dfe4f4), 0 20px 40px -32px rgba(38, 49, 94, .35); }
+html.v6 .ci-ico { display: grid; place-items: center; width: 44px; height: 44px; margin-bottom: 16px; background: var(--apri-100, #fdeee6); color: var(--apri-600, #d9784a); }
+html.v6 .ci-ico svg { width: 22px; height: 22px; }
+html.v6 .ci-k { margin: 0 0 6px; font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--peri-500, #7083c4); }
+html.v6 .ci-v { margin: 0; font: 700 1.08rem/1.35 var(--display, inherit); color: var(--ink-deep, #26315E); overflow-wrap: anywhere; }
+html.v6 .ci-v a { color: inherit; text-decoration: underline; text-decoration-color: var(--apri-500, #EFA37A); text-underline-offset: 4px; }
+html.v6 .ci-s { margin: 6px 0 0; font-size: .92rem; color: #5b6380; }
+html.v6 .contact-card, html.v6 .map, html.v6 .c-ico, html.v6 .socials a, html.v6 .map-card { border-radius: 0 !important; }
+html.v6 .ci-cta { display: flex; align-items: center; justify-content: space-between; gap: 28px; padding: clamp(28px, 4vw, 48px); background: linear-gradient(120deg, #5569A7, #26315E); color: #fff; }
+html.v6 .ci-cta .eyebrow { color: var(--apri-300, #f6c3a6); }
+html.v6 .ci-cta h2 { color: #fff; margin: 6px 0 10px; }
+html.v6 .ci-cta p { margin: 0; color: rgba(255,255,255,.86); }
+html.v6 .ci-cta .btn-row { flex: none; display: flex; gap: 12px; flex-wrap: wrap; }
+html.v6 .ci-cta .btn.btn-ghost { background: transparent !important; color: #fff !important; border: 1.5px solid rgba(255,255,255,.75) !important; }
+html.v6 .ci-cta .btn.btn-ghost:hover { background: #fff !important; color: var(--ink-deep, #26315E) !important; }
+@media (max-width: 1000px) { html.v6 .ci-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 760px) { html.v6 .ci-cta { flex-direction: column; align-items: flex-start; } }
+@media (max-width: 520px) { html.v6 .ci-facts { grid-template-columns: minmax(0, 1fr); } }
+html.v6 .ci-cta .btn.btn-solid { background: var(--apri-500, #EFA37A) !important; color: var(--ink-deep, #26315E) !important; border-color: transparent !important; }
+html.v6 .ci-cta .btn.btn-solid:hover { background: #fff !important; }
+
+/* Contact key-detail cards: same colours and hover as the homepage Speakers / Host / Knowledge Hub / Calendar tiles */
+html.v6 .ci-fact { border-top: 0; box-shadow: none; background: var(--surface-soft); transition: transform .3s var(--ease-out, ease), box-shadow .3s, background-color .3s; }
+html.v6 .ci-fact:nth-child(2) { background: var(--apri-100); }
+html.v6 .ci-fact:nth-child(3) { background: #eef0f9; }
+html.v6 .ci-fact:nth-child(4) { background: #fdf0e8; }
+html.v6 .ci-fact .ci-ico { background: #fff; color: var(--peri-700); }
+html.v6 .ci-fact .ci-k, html.v6 .ci-fact .ci-v, html.v6 .ci-fact .ci-s, html.v6 .ci-fact .ci-v a { transition: color .3s; }
+@media (hover: hover) {
+  html.v6 .ci-fact:hover { background: var(--peri-700); transform: translateY(-3px); box-shadow: 0 24px 40px -28px rgba(38, 49, 94, .5); }
+  html.v6 .ci-fact:nth-child(2):hover { background: var(--apri-600); }
+  html.v6 .ci-fact:nth-child(4):hover { background: #c56d4c; }
+  html.v6 .ci-fact:hover :is(.ci-k, .ci-v, .ci-s, .ci-v a) { color: #fff; }
+  html.v6 .ci-fact:hover .ci-v a { text-decoration-color: rgba(255,255,255,.7); }
+}
+html.v6 .ci-fact:focus-within { background: var(--peri-700); }
+html.v6 .ci-fact:nth-child(2):focus-within { background: var(--apri-600); }
+html.v6 .ci-fact:nth-child(4):focus-within { background: #c56d4c; }
+html.v6 .ci-fact:focus-within :is(.ci-k, .ci-v, .ci-s, .ci-v a) { color: #fff; }
+html.v6 .ci-fact .ci-v a:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { html.v6 .ci-fact, html.v6 .ci-fact:hover { transition: none; transform: none; } }
+
+/* Contact cards: filled icons in a solid chip that matches each card's hover colour; the chip turns white on hover */
+html.v6 .ci-fact .ci-ico { width: 48px; height: 48px; background: var(--peri-700); color: #fff; transition: background-color .3s, color .3s; }
+html.v6 .ci-fact:nth-child(2) .ci-ico { background: var(--apri-600); }
+html.v6 .ci-fact:nth-child(4) .ci-ico { background: #c56d4c; }
+html.v6 .ci-fact .ci-ico svg { width: 24px; height: 24px; }
+@media (hover: hover) {
+  html.v6 .ci-fact:hover .ci-ico { background: #fff; color: var(--peri-700); }
+  html.v6 .ci-fact:nth-child(2):hover .ci-ico { color: var(--apri-600); }
+  html.v6 .ci-fact:nth-child(4):hover .ci-ico { color: #c56d4c; }
+}
+html.v6 .ci-fact:focus-within .ci-ico { background: #fff; color: var(--peri-700); }

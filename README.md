@@ -4,18 +4,24 @@ Static site, no build step. Brand colours, type and copy follow the DAW 2027 des
 
 ## Structure
 
-    index.html                  Home page
-    organising-committee.html   Organising Committee page
-    css/style.css               All layout, components and animation
-    css/fonts.css               @font-face rules for the self-hosted fonts
-    js/main.js                  Header, mobile menu, scroll reveal, countdown, gallery
+    index.html, calendar.html, speakers.html, host.html,
+    knowledge-hub.html, gallery.html, contact.html, register.html
+                                Pages (served without .html, see vercel.json)
+    css/                        style.css (base), pages.css (inner pages), v6.css (current design),
+                                photo-hero.css, a11y.css, fonts.css
+    js/                         main.js, pages.js, reveal.js, a11y.js, register.js, dselect.js
     fonts/                      League Spartan, Cormorant Garamond, Manrope (woff2, SIL OFL)
-    images/brand/               DAW, DIAC and High Court logos, registration QR
-    images/illustrations/       Bird, landscape strip, footer hills, Delhi panorama
-    images/monuments/           Red Fort, India Gate, Jantar Mantar, Supreme Court and others
-    images/trees/               The flat-colour trees
-    images/photos/              Moments from DAW 2023
-    images/venue/               S Block and DIAC photographs
+    images/logos/               DAW and DIAC logos
+    images/og/                  Social sharing image
+    images/banners/             Inner-page banner artwork (one SVG per page)
+    images/icons/               Event detail icons
+    images/illustrations/       Hero artwork: landmarks/, trees/, cloud and cypress
+    images/people/              Speaker and committee photos; cutouts/ holds the transparent portraits
+    images/gallery/             Event photos: 2024/, highlights/ (homepage collage),
+                                moments/, archive/ (Gallery page)
+    images/venue/               DIAC building and the DIAC photo carousel (venue/diac/)
+    sitemap.xml, robots.txt     SEO
+    vercel.json                 Clean URLs, redirects and cache headers
 
 ## Run locally
 
@@ -40,7 +46,7 @@ set the mobile composition. All positions are relative to the skyline.
 
 ## Logo
 
-The header and footer use the original gold DAW logo (images/brand/daw-logo-gold.webp).
+The header and footer use the original gold DAW logo (images/logos/daw-logo-gold.webp).
 
 ## Placeholders
 
