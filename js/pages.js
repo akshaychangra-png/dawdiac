@@ -188,7 +188,12 @@
 
 /* Register page: after the hero has played, glide gently down to the form. */
 (() => {
-  const form = document.getElementById('reg-form');
+  // Register glides to its form; every other page glides to the first section under its hero.
+  const hero = document.querySelector('main > .page-hero');
+  let form = document.getElementById('reg-form');
+  if (!form && hero) {
+    form = [...hero.parentElement.children].find((el) => el !== hero && el.offsetHeight > 0 && getComputedStyle(el).display !== 'none') || null;
+  }
   if (!form || location.hash) return;
   const doc = document.documentElement;
   if (matchMedia('(prefers-reduced-motion: reduce)').matches || doc.classList.contains('a11y-still')) return;
