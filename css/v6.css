@@ -520,3 +520,16 @@ html.v6 .pt-card, html.v6 .pt-card .pt-photo, html.v6 .pt-card .pt-quote,
 html.v6 .cm-card, html.v6 .cm-chair,
 html.v6 .wv-card, html.v6 .wv-card .wv-frame, html.v6 .wv-card .wv-frame img, html.v6 .wv-card .wv-body,
 html.v6 .diac-carousel, html.v6 .diac-carousel .dc-track, html.v6 .diac-carousel .dc-slide, html.v6 .diac-carousel img { border-radius: 0 !important; }
+
+/* Patron quote hover, steadier: a solid panel, the card text fades out under it, and the card gets its own
+   compositing layer so the clip-path wipe can't leave half-painted frames behind. */
+html.v6 .pt-has-quote { isolation: isolate; transform: translateZ(0); backface-visibility: hidden; }
+html.v6 .pt-has-quote .pt-quote { background: linear-gradient(150deg, #5569A7, #26315E); will-change: clip-path; }
+html.v6 .pt-has-quote .pt-text { transition: opacity .3s ease; }
+html.v6 .pt-has-quote.is-open .pt-text, html.v6 .pt-has-quote:focus-visible .pt-text { opacity: 0; transition-delay: .12s; }
+@media (hover: hover) { html.v6 .pt-has-quote:hover .pt-text { opacity: 0; transition-delay: .12s; } }
+
+/* Homepage committee strip: four judges plus two senior advocates in one row */
+html.v6 .oc-mini .oc-faces { grid-template-columns: repeat(6, 1fr); max-width: 1180px; }
+@media (max-width: 1100px) { html.v6 .oc-mini .oc-faces { grid-template-columns: repeat(3, 1fr); max-width: 720px; } }
+@media (max-width: 560px) { html.v6 .oc-mini .oc-faces { grid-template-columns: repeat(2, 1fr); max-width: 460px; } }
