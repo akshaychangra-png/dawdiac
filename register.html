@@ -29,9 +29,9 @@
 <script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"*#*"}}]},"eagerness":"moderate"}]}</script>
 <link rel="stylesheet" href="/css/fonts.css">
 <link rel="stylesheet" href="/css/style.css?v=foot-1">
-<link rel="stylesheet" href="/css/pages.css?v=22">
+<link rel="stylesheet" href="/css/pages.css?v=27">
 <link rel="stylesheet" href="/css/a11y.css?v=8">
-<link rel="stylesheet" href="/css/v6.css?v=58">
+<link rel="stylesheet" href="/css/v6.css?v=64">
 <script src="/js/a11y.js?v=4"></script>
 </head>
 <body class="inner-page">
@@ -155,7 +155,7 @@
         <legend><span class="fs-n">6</span>Identity document and more</legend>
         <div class="grid">
           <div class="f"><label class="lbl" for="document_id">ID document type <span class="opt">(optional)</span></label><select id="document_id" name="document_id"><option value="">Select</option><option value="1">Aadhaar Card</option><option value="2">Driving Licence</option><option value="3">PAN Card</option><option value="4">Passport</option><option value="5">Other</option></select><p class="err" id="document_id-err"></p></div>
-          <div class="f"><label class="lbl" for="document">Upload ID document <span class="req" id="document-req" aria-hidden="true" hidden>*</span><span class="opt" id="document-opt">(optional)</span></label><input class="file-input" type="file" id="document" name="document" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" aria-describedby="document-hint"><p class="hint" id="document-hint">PDF, DOC or DOCX, up to 7 MB. Needed if you choose a document type.</p><p class="err" id="document-err"></p></div>
+          <div class="f"><label class="lbl" for="document">Upload ID document <span class="req" id="document-req" aria-hidden="true" hidden>*</span><span class="opt" id="document-opt">(optional)</span></label><input class="file-input" type="file" id="document" name="document" accept=".pdf,.doc,.docx,.png,.jpg,.jpeg,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,image/png,image/jpeg" aria-describedby="document-hint"><p class="hint" id="document-hint">PDF, DOC, DOCX, PNG or JPEG, up to 7 MB. Needed if you choose a document type.</p><p class="err" id="document-err"></p></div>
           <div class="f f-wide"><label class="lbl" for="hear_about_event">How did you hear about this event? <span class="opt">(optional)</span></label><select id="hear_about_event" name="hear_about_event"><option value="">Select</option><option value="1">From social media</option><option value="2">From DIAC</option><option value="3">From a friend or colleague</option><option value="4">Previous attendee</option><option value="5">Other</option></select><p class="err" id="hear_about_event-err"></p></div>
         </div>
       </fieldset>
@@ -164,7 +164,7 @@
         <button class="btn btn-ghost step-back" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg><span>Back</span></button>
         <span class="step-count" aria-hidden="true"></span>
         <button class="btn btn-solid reg-cta step-next" type="button"><span>Next</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
-        <button class="btn btn-solid reg-cta step-submit" type="submit"><span class="btn-label">Submit registration</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+        <button class="btn btn-solid reg-cta step-submit" type="submit"><span class="btn-label">Submit<span class="btn-long"> registration</span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
       </div>
     </form>
 
@@ -225,10 +225,11 @@
   </div>
 </footer>
 
-<script src="/js/main.js?v=v6j" defer></script>
+<script src="/js/main.js?v=v6k" defer></script>
 <script src="/js/pages.js?v=10" defer></script>
 <script src="https://code.jquery.com/jquery-3.7.1.min.js" defer></script>
 <script src="https://code.jquery.com/ui/1.14.1/jquery-ui.min.js" defer></script>
-<script src="/js/register.js?v=8" defer></script>
+<script src="/js/register.js?v=12" defer></script>
+<script src="/js/dselect.js?v=3" defer></script>
 </body>
 </html>

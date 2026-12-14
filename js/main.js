@@ -247,7 +247,17 @@
 })();
 
 /* Patron cards: tap to show or hide the quote on touch screens */
+document.addEventListener('click', function (e) {
+  if (e.target.closest && e.target.closest('.pt-has-quote')) return;
+  document.querySelectorAll('.pt-has-quote.is-open').forEach(function (c) { c.classList.remove('is-open'); });
+});
 document.querySelectorAll('.pt-has-quote').forEach(function (card) {
-  card.addEventListener('click', function () { if (matchMedia('(hover: none)').matches) card.classList.toggle('is-open'); });
+  card.addEventListener('click', function () {
+    if (!matchMedia('(hover: none)').matches) return;
+    var open = !card.classList.contains('is-open');
+    document.querySelectorAll('.pt-has-quote.is-open').forEach(function (c) { c.classList.remove('is-open'); });
+    card.classList.toggle('is-open', open);
+    if (document.activeElement === card) card.blur();
+  });
   card.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); card.classList.toggle('is-open'); } });
 });

@@ -443,16 +443,22 @@ html.v6 .page-hero.pb { min-height: clamp(360px, 34vw, 560px); padding-bottom: c
 .pb-warm .edition, .pb-warm h1 em { color: #fff !important; }
 .pb-warm .crumbs, .pb-warm .crumbs a { color: var(--ink-deep); }
 @media (max-width: 760px) {
-  /* Phones: copy first, then the artwork as a strip underneath, so nothing sits behind the text */
-  html.v6 .page-hero.pb { min-height: 0; flex-direction: column; align-items: stretch; padding-bottom: 0; }
-  .page-hero.pb .page-hero-copy { padding-bottom: 26px; }
-  .page-hero.pb .pb-art { position: relative; order: 2; height: 190px; object-position: 82% 50%; }
+  /* Phones: the artwork sits behind the copy (no extra strip), anchored to its focal corner, softened so text stays readable */
+  html.v6 .page-hero.pb { min-height: 0; padding-bottom: 34px; }
+  .page-hero.pb .pb-art { object-position: 88% 50%; }
 }
 
 .pb-warm .page-lead { color: var(--ink-deep); }
 /* Keep the white copy readable where wave lines run under it */
 .page-hero.pb-dark::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(90deg, rgba(85,105,167,.96) 0%, rgba(85,105,167,.9) 30%, rgba(85,105,167,0) 58%); }
-@media (max-width: 760px) { .page-hero.pb-dark::before { display: none; } html.v6 .page-hero.pb-dark { background: #5569A7; } html.v6 .page-hero.pb-warm { background: #EFA37A; } }
+@media (max-width: 760px) {
+  .page-hero.pb::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; display: block; }
+  .page-hero.pb-dark::before { background: linear-gradient(180deg, rgba(85,105,167,.74), rgba(85,105,167,.45)); }
+  .page-hero.pb-warm::before { background: linear-gradient(180deg, rgba(239,163,122,.78), rgba(239,163,122,.5)); }
+  .page-hero.pb-light::before { background: linear-gradient(180deg, rgba(255,255,255,.78), rgba(255,255,255,.5)); }
+  html.v6 .page-hero.pb-light .pb-art { opacity: 1; }
+  .page-hero.pb .page-hero-copy { position: relative; z-index: 2; }
+}
 
 /* Footer hills v3: the hills fill the lower three quarters, so every tree has clear sky above it */
 .foot-hills .fh-art { top: auto; height: 75%; }
@@ -479,8 +485,10 @@ html.v6 .pt-quote > * { opacity: 0; transform: translateY(8px); transition: opac
 html.v6 .pt-quote p { margin: 0; font-family: var(--serif, Georgia, serif); font-style: italic; font-size: 1.05rem; line-height: 1.5; }
 html.v6 .pt-qmark { width: 28px; color: #F2C3A6; }
 html.v6 .pt-qby { font-size: .8rem; letter-spacing: .04em; color: #F2C3A6; }
-html.v6 .pt-has-quote:hover .pt-quote, html.v6 .pt-has-quote:focus-visible .pt-quote, html.v6 .pt-has-quote.is-open .pt-quote { clip-path: inset(0 0 0 0); }
-html.v6 .pt-has-quote:hover .pt-quote > *, html.v6 .pt-has-quote:focus-visible .pt-quote > *, html.v6 .pt-has-quote.is-open .pt-quote > * { opacity: 1; transform: none; transition-delay: .18s; }
+html.v6 .pt-has-quote:focus-visible .pt-quote, html.v6 .pt-has-quote.is-open .pt-quote { clip-path: inset(0 0 0 0); }
+@media (hover: hover) { html.v6 .pt-has-quote:hover .pt-quote { clip-path: inset(0 0 0 0); } html.v6 .pt-has-quote:hover .pt-quote > * { opacity: 1; transform: none; transition-delay: .18s; } }
+html.v6 .pt-has-quote, html.v6 .pt-quote { touch-action: pan-y; -webkit-tap-highlight-color: transparent; }
+html.v6 .pt-has-quote:focus-visible .pt-quote > *, html.v6 .pt-has-quote.is-open .pt-quote > * { opacity: 1; transform: none; transition-delay: .18s; }
 html.v6 .pt-has-quote:focus-visible { box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--peri-700, #5569A7); }
 @media (max-width: 900px) { html.v6 .pt-quote { left: 42%; padding: 18px 20px; } html.v6 .pt-quote p { font-size: .95rem; } }
 @media (prefers-reduced-motion: reduce) { html.v6 .pt-quote, html.v6 .pt-quote > * { transition: none; } }
@@ -493,3 +501,22 @@ html.v6 .oc-mini .oc-lead { padding: 6px 28px 6px 6px; }
 html.v6 .site-footer { margin-top: 0; }
 html.v6 main[data-coming-soon] + .site-footer { margin-top: 0; }
 html.v6 main[data-coming-soon] { padding-bottom: clamp(56px, 7vw, 100px); }
+
+/* Register: shorter submit label on phones */
+.btn-long { display: inline; }
+@media (max-width: 760px) { .btn-long { display: none; } }
+
+/* People cards: the whole card grows a little and lifts on hover (transform only, so nothing around it moves) */
+html.v6 .cm-card, html.v6 .cm-chair, html.v6 .oc-face, html.v6 .oc-lead { transition: transform .45s cubic-bezier(.22,.7,.2,1), box-shadow .45s ease; will-change: transform; }
+html.v6 .cm-card:hover, html.v6 .cm-chair:hover, html.v6 .oc-lead:hover { transform: scale(1.05); box-shadow: 0 22px 44px -22px rgba(38, 49, 94, .5); z-index: 2; }
+html.v6 .oc-face:hover { transform: scale(1.06); z-index: 2; }
+html.v6 .cm-row, html.v6 .cm-block, html.v6 .oc-faces { overflow: visible; }
+@media (prefers-reduced-motion: reduce) { html.v6 .cm-card, html.v6 .cm-chair, html.v6 .oc-face, html.v6 .oc-lead { transition: none; } html.v6 .cm-card:hover, html.v6 .cm-chair:hover, html.v6 .oc-face:hover, html.v6 .oc-lead:hover { transform: none; } }
+html.a11y-still .cm-card, html.a11y-still .cm-chair, html.a11y-still .oc-face, html.a11y-still .oc-lead { transition: none !important; transform: none !important; }
+
+/* Square corners (client, 14 Dec): patron cards, committee cards, the three session videos and the DIAC photo card.
+   Circular photo frames stay round. */
+html.v6 .pt-card, html.v6 .pt-card .pt-photo, html.v6 .pt-card .pt-quote,
+html.v6 .cm-card, html.v6 .cm-chair,
+html.v6 .wv-card, html.v6 .wv-card .wv-frame, html.v6 .wv-card .wv-frame img, html.v6 .wv-card .wv-body,
+html.v6 .diac-carousel, html.v6 .diac-carousel .dc-track, html.v6 .diac-carousel .dc-slide, html.v6 .diac-carousel img { border-radius: 0 !important; }

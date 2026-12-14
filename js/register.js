@@ -162,9 +162,7 @@
   });
   shown.addEventListener('blur', () => { syncDob(); if (shown.value) check($('dob')); });
   // jQuery UI calendar with month and year lists in its header.
-  const touch = matchMedia('(pointer: coarse)').matches;
-  if (touch) shown.readOnly = true; // phones pick from the calendar rather than the keyboard
-  $('dob-hint').textContent = `${touch ? 'Tap to pick it from the calendar.' : 'Type it as DD/MM/YYYY or pick it from the calendar.'} You must be between ${MIN_AGE} and ${MAX_AGE} years old.`;
+  $('dob-hint').textContent = `Type it as DD/MM/YYYY or pick it from the calendar. You must be between ${MIN_AGE} and ${MAX_AGE} years old.`;
   const startPicker = () => {
     const jq = window.jQuery;
     if (!jq || !jq.fn.datepicker) return false;
@@ -181,20 +179,30 @@
       firstDay: 1,
       monthNamesShort: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
       dayNamesMin: ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'],
-      showOn: touch ? 'focus' : 'button',
+      showOn: 'focus', // typing keeps the calendar open and in step
       onSelect: () => { syncDob(); check($('dob')); shown.focus(); },
       beforeShow: (input, inst) => { setTimeout(() => inst.dpDiv.addClass('daw-cal'), 0); },
     });
-    if (!touch) {
-      // Use our own calendar button in place of the one jQuery UI adds.
-      jq(shown).next('.ui-datepicker-trigger').remove();
-      shown.closest('.dob-wrap').querySelector('.dob-btn').addEventListener('click', () => {
-        const open = jq('#ui-datepicker-div').is(':visible');
-        jq(shown).datepicker(open ? 'hide' : 'show');
-      });
-    } else {
-      shown.closest('.dob-wrap').querySelector('.dob-btn').addEventListener('click', () => shown.focus());
-    }
+    shown.closest('.dob-wrap').querySelector('.dob-btn').addEventListener('click', () => {
+      const open = jq('#ui-datepicker-div').is(':visible');
+      if (open) jq(shown).datepicker('hide'); else { shown.focus(); jq(shown).datepicker('show'); }
+    });
+    // Tapping the field again after a pick reopens the calendar.
+    shown.addEventListener('click', () => { if (!jq('#ui-datepicker-div').is(':visible')) jq(shown).datepicker('show'); });
+    // As soon as a whole date is typed, move the calendar to it and mark it.
+    shown.addEventListener('input', () => {
+      const m = shown.value.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+      if (!m) return;
+      const d = new Date(+m[3], +m[2] - 1, +m[1]);
+      const real = d.getFullYear() === +m[3] && d.getMonth() === +m[2] - 1 && d.getDate() === +m[1];
+      if (real && d >= minD && d <= maxD) {
+        const typed = shown.value;
+        jq(shown).datepicker('setDate', d);
+        shown.value = typed;
+      } else {
+        check($('dob')); // say straight away why it won't do (no such date, or outside the age range)
+      }
+    });
     return true;
   };
   if (!startPicker()) window.addEventListener('load', startPicker, { once: true });
@@ -211,7 +219,7 @@
       if (!/\.(jpe?g|png)$/.test(name)) return 'Please choose a JPG or PNG image.';
       if (f.size > 2 * 1024 * 1024) return 'This photo is larger than 2 MB. Please choose a smaller one.';
     } else {
-      if (!/\.(pdf|docx?)$/.test(name)) return 'Please choose a PDF, DOC or DOCX file.';
+      if (!/\.(pdf|docx?|png|jpe?g)$/.test(name)) return 'Please choose a PDF, DOC, DOCX, PNG or JPEG file.';
       if (f.size > 7 * 1024 * 1024) return 'This file is larger than 7 MB. Please choose a smaller one.';
     }
     return '';
@@ -452,7 +460,7 @@
       alertBox.focus();
     } finally {
       btn.disabled = false;
-      label.textContent = 'Submit registration';
+      label.innerHTML = 'Submit<span class="btn-long"> registration</span>';
     }
   });
 
