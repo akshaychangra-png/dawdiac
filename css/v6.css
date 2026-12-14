@@ -340,3 +340,156 @@ html.a11y-still .xr, html.a11y-still .xr-text, html.a11y-still .xr-item, html.a1
 /* Hero first load: the flight holds still while the scene rises in (js: playFlightIntro). */
 .hero-flight.fl-intro .fl-track, .hero-flight.fl-intro .fl-birds { animation-play-state: paused; }
 .hero-flight.fl-intro .fl-layer, .hero-flight.fl-intro .fl-item { will-change: translate, opacity; }
+
+/* Hero: a much slower drift across Delhi (client review, 12 Dec). html.v6 so it beats photo-hero.css, which loads later. */
+html.v6 .fl-far { --fl-dur: 360s; }
+html.v6 .fl-main { --fl-dur: 170s; }
+html.v6 .fl-front { --fl-dur: 90s; }
+html.v6 .fl-birds .wing { animation-duration: .7s; }
+
+/* Grounds under the footer and Register monuments, so they sit on the land instead of floating */
+.foot-mound { position: absolute; left: 50%; bottom: 0; width: 40%; height: 26%; transform: translateX(-50%); pointer-events: none; }
+html.v6 main[data-coming-soon] + .site-footer .foot-landscape .foot-mound { display: none; }
+.reg-mound { position: absolute; right: calc(var(--court-r) - var(--court-w) * .3); bottom: 0; width: calc(var(--court-w) * 1.6); height: calc(var(--ground) + 44px); z-index: 4; pointer-events: none; }
+@media (max-width: 760px) { .foot-mound { width: 62%; height: 24%; } }
+
+/* Homepage: short Organising Committee strip with a link to the full Host page */
+html.v6 .oc-mini { margin-top: clamp(40px, 5vw, 72px); text-align: center; }
+html.v6 .oc-faces { list-style: none; margin: 22px auto 0; padding: 0; max-width: 980px; display: grid; grid-template-columns: repeat(5, 1fr); gap: clamp(14px, 2vw, 28px); }
+html.v6 .oc-face { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+html.v6 .oc-face .cm-ph { width: clamp(84px, 9vw, 128px); height: clamp(84px, 9vw, 128px); }
+html.v6 .oc-face .cm-name { font-size: .88rem; line-height: 1.35; margin: 4px 0 0; color: var(--ink, #232a55); font-weight: 600; }
+html.v6 .oc-more { margin-top: clamp(26px, 3vw, 40px); }
+@media (max-width: 900px) { html.v6 .oc-faces { grid-template-columns: repeat(3, 1fr); } }
+
+/* Host page: one centred Patron-in-Chief card, then both committees */
+html.v6 .pt-solo { grid-template-columns: minmax(0, 620px); justify-content: center; }
+html.v6 .cm-later { text-align: center; color: var(--muted, #5a6080); margin-top: clamp(28px, 3vw, 44px); font-style: italic; }
+
+/* "To exchange ideas…" line: a little larger, with more room above it */
+html.v6 .v6-about-tag { font-size: clamp(1.25rem, 1.7vw, 1.6rem); margin-top: clamp(14px, 1.6vw, 22px); line-height: 1.35; }
+
+/* Chairperson card: the site's own deep indigo instead of a bright royal blue */
+html.v6 .cm-chair { background: linear-gradient(160deg, #2c3768 0%, var(--ink-deep, #26315E) 55%, #1f2850 100%); }
+html.v6 .cm-chair .cm-ph { box-shadow: 0 0 0 3px var(--ink-deep, #26315E), 0 0 0 5px var(--gold); }
+
+/* Chairperson card in the site's own periwinkle blue (client feedback) */
+html.v6 .cm-chair { background: linear-gradient(160deg, #6176b3 0%, var(--peri-700, #5569A7) 55%, #4b5e9b 100%); box-shadow: 0 18px 40px -22px rgba(85, 105, 167, .7); }
+html.v6 .cm-chair .cm-ph { box-shadow: 0 0 0 3px var(--peri-700, #5569A7), 0 0 0 5px var(--gold); }
+/* Red Fort on a low, wide ground under the footer and Register scenes */
+.foot-mound { width: 46%; height: 18%; }
+.reg-mound { height: calc(var(--ground) + 30px); }
+
+/* Watch the sessions: video preview cards */
+html.v6 .wv-card { padding: 0; overflow: hidden; display: flex; flex-direction: column; }
+html.v6 .wv-frame, html.v6 .wv-player { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; padding: 0; margin: 0; background: #1f2850; cursor: pointer; overflow: hidden; border-radius: 0; }
+html.v6 .wv-frame img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s cubic-bezier(.2,.7,.2,1), filter .3s; }
+html.v6 .wv-frame:hover img, html.v6 .wv-frame:focus-visible img { transform: scale(1.05); }
+html.v6 .wv-frame::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(31,40,80,0) 45%, rgba(31,40,80,.55)); pointer-events: none; }
+html.v6 .wv-play { position: absolute; left: 50%; top: 50%; width: 58px; height: 58px; margin: -29px 0 0 -29px; border-radius: 50%; background: rgba(255,255,255,.92); box-shadow: 0 8px 24px rgba(0,0,0,.25); z-index: 1; transition: transform .25s; }
+html.v6 .wv-play::before { content: ""; position: absolute; left: 23px; top: 18px; border-style: solid; border-width: 11px 0 11px 17px; border-color: transparent transparent transparent var(--peri-700, #5569A7); }
+html.v6 .wv-frame:hover .wv-play { transform: scale(1.08); }
+html.v6 .wv-badge { position: absolute; left: 12px; bottom: 10px; z-index: 1; font: 600 .74rem/1 var(--sans, Manrope, sans-serif); color: #fff; letter-spacing: .02em; padding: 6px 10px; border-radius: 999px; background: rgba(31,40,80,.55); backdrop-filter: blur(4px); }
+html.v6 .wv-frame.is-previewing .wv-badge::before { content: ""; display: inline-block; width: 7px; height: 7px; margin-right: 6px; border-radius: 50%; background: #ff6b5b; vertical-align: 1px; animation: wv-rec 1s ease-in-out infinite; }
+@keyframes wv-rec { 50% { opacity: .3; } }
+html.v6 .wv-body { display: flex; flex-direction: column; gap: 8px; padding: 18px 20px 20px; flex: 1; }
+html.v6 .wv-body .card-go { margin-top: auto; text-decoration: none; }
+/* Footer India Gate standing on its own small hill with a ground shadow, like the Speakers banner */
+.foot-mound { width: 44%; height: 22%; z-index: 0; }
+.foot-home .foot-mon.foot-gate { bottom: 12%; height: 80%; z-index: 1; }
+@media (max-width: 760px) { .foot-mound { width: 64%; height: 22%; } }
+.foot-landscape .foot-mound { z-index: 3; height: 26%; bottom: -2px; }
+.foot-home .foot-landscape .foot-mon.foot-gate { z-index: 4; bottom: 15%; height: 76%; }
+
+/* Footer scene: rolling peach and periwinkle hills with grounded trees, no monuments (client reference, 12 Dec) */
+.foot-landscape.foot-hills { position: relative; overflow: hidden; background: transparent; }
+.foot-hills .fh-art { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.foot-hills .fh-tree { position: absolute; left: var(--x); bottom: var(--b); height: var(--h); width: auto; transform: translateX(-50%); transform-origin: 50% 100%; display: block !important; z-index: 1; }
+html.v6 main[data-coming-soon] + .site-footer .foot-landscape.foot-hills .fh-tree { display: block !important; }
+
+/* Registrations Open: trees on smooth rolling hills, no monument (matches the footer).
+   Trees are placed in the same box as the hills, so they stay on the ground at every width. */
+.reg-trees .rt-land { position: absolute; left: 0; right: 0; bottom: 0; height: 58%; }
+.reg-trees .rt-art { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.reg-trees .rt-tree { position: absolute; left: var(--x); bottom: var(--b); height: var(--h); width: auto; transform: translateX(-50%); }
+@media (max-width: 760px) {
+  .reg-trees .rt-land { height: 70%; }
+  .reg-trees .rt-tree:nth-of-type(1), .reg-trees .rt-tree:nth-of-type(3) { display: none; }
+  .reg-trees .rt-tree:nth-of-type(2) { --h: 62% !important; }
+  .reg-trees .rt-tree:nth-of-type(4) { --h: 44% !important; }
+}
+/* Footer: white DAW logo straight on the indigo, no white box */
+.foot-logo { background: none !important; padding: 0 !important; border-radius: 0; }
+.foot-home .foot-logo img { height: clamp(54px, 5.4vw, 80px); }
+/* Footer hills v2: one continuous layered landscape, less empty sky */
+.foot-home .foot-landscape.foot-hills { height: clamp(150px, 19vw, 290px) !important; background: transparent !important; }
+html.v6 main[data-coming-soon] + .site-footer .foot-landscape.foot-hills { height: clamp(150px, 19vw, 290px) !important; }
+@media (max-width: 760px) { .foot-home .foot-landscape.foot-hills, html.v6 main[data-coming-soon] + .site-footer .foot-landscape.foot-hills { height: 150px !important; } }
+
+/* ---------- Inner page banners (14 Dec): abstract, contemporary artwork instead of monuments ----------
+   The banner fills the hero behind the page title; the copy sits on its quiet left side. */
+html.v6 .page-hero.pb { min-height: clamp(360px, 34vw, 560px); padding-bottom: clamp(36px, 5vw, 64px); display: flex; align-items: center; text-align: left; background: #fff; }
+.page-hero.pb .pb-art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 100% 50%; z-index: 0; pointer-events: none; }
+.page-hero.pb .page-hero-copy { width: 100%; max-width: 1328px; margin-inline: auto; } /* same box as the header, so the copy lines up with the logo */
+.page-hero.pb .page-hero-copy > * { max-width: 560px; margin-left: 0; margin-right: 0; }
+.page-hero.pb .crumbs, .page-hero.pb .hero-meta-row { justify-content: flex-start; }
+.page-hero.pb .coming-soon { margin-left: 0; }
+/* Dark banners (deep periwinkle): white type */
+.pb-dark .crumbs, .pb-dark .crumbs a, .pb-dark h1, .pb-dark .page-lead { color: #fff; }
+.pb-dark .crumbs span[aria-hidden] { color: rgba(255,255,255,.6); }
+.pb-dark .edition { color: #f6c7a8 !important; }
+.pb-dark h1 em { color: #f6c7a8; }
+/* Warm banner (apricot): deep ink type */
+.pb-warm .edition, .pb-warm h1 em { color: #fff !important; }
+.pb-warm .crumbs, .pb-warm .crumbs a { color: var(--ink-deep); }
+@media (max-width: 760px) {
+  /* Phones: copy first, then the artwork as a strip underneath, so nothing sits behind the text */
+  html.v6 .page-hero.pb { min-height: 0; flex-direction: column; align-items: stretch; padding-bottom: 0; }
+  .page-hero.pb .page-hero-copy { padding-bottom: 26px; }
+  .page-hero.pb .pb-art { position: relative; order: 2; height: 190px; object-position: 82% 50%; }
+}
+
+.pb-warm .page-lead { color: var(--ink-deep); }
+/* Keep the white copy readable where wave lines run under it */
+.page-hero.pb-dark::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(90deg, rgba(85,105,167,.96) 0%, rgba(85,105,167,.9) 30%, rgba(85,105,167,0) 58%); }
+@media (max-width: 760px) { .page-hero.pb-dark::before { display: none; } html.v6 .page-hero.pb-dark { background: #5569A7; } html.v6 .page-hero.pb-warm { background: #EFA37A; } }
+
+/* Footer hills v3: the hills fill the lower three quarters, so every tree has clear sky above it */
+.foot-hills .fh-art { top: auto; height: 75%; }
+.foot-home .foot-landscape.foot-hills, html.v6 main[data-coming-soon] + .site-footer .foot-landscape.foot-hills { height: clamp(190px, 24vw, 360px) !important; }
+@media (max-width: 760px) { .foot-home .foot-landscape.foot-hills, html.v6 main[data-coming-soon] + .site-footer .foot-landscape.foot-hills { height: 190px !important; } }
+/* Pages that are still "coming soon": breathing room between the banner and the footer */
+html.v6 main[data-coming-soon] + .site-footer { margin-top: clamp(48px, 7vw, 110px); }
+/* Homepage committee strip: the chairperson on his own, above the four members */
+html.v6 .oc-mini .oc-chair { width: clamp(220px, 24%, 260px); margin: 24px auto 8px; }
+html.v6 .oc-mini .oc-faces { grid-template-columns: repeat(4, 1fr); max-width: 820px; }
+@media (max-width: 900px) { html.v6 .oc-mini .oc-faces { grid-template-columns: repeat(2, 1fr); max-width: 460px; } }
+@media (max-width: 760px) { html.v6 .oc-mini .oc-chair { width: min(260px, 72%); } }
+/* Homepage chairperson: compact, same circle as the judges, set apart by colour */
+html.v6 .oc-mini .oc-lead { display: inline-flex; align-items: center; gap: 18px; margin: 26px auto 10px; padding: 8px 26px 8px 8px; border-radius: 999px; background: linear-gradient(120deg, #6176b3, var(--peri-700, #5569A7)); box-shadow: 0 14px 30px -18px rgba(85,105,167,.8); text-align: left; }
+html.v6 .oc-lead .cm-ph { width: 92px; height: 92px; margin: 0; flex: none; box-shadow: 0 0 0 3px #fff, 0 0 0 6px #EFA37A; }
+html.v6 .oc-lead .cm-name { color: #fff; margin: 4px 0 0; font-size: 1.02rem; }
+html.v6 .oc-lead-tag { display: inline-block; padding: 3px 12px; border-radius: 999px; background: #F2C3A6; color: var(--ink-deep, #26315E); font-size: .74rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+@media (max-width: 760px) { html.v6 .oc-lead .cm-ph { width: 72px; height: 72px; } html.v6 .oc-lead .cm-name { font-size: .92rem; } html.v6 .oc-mini .oc-lead { gap: 14px; padding-right: 18px; } }
+
+/* Patron cards: a quote slides over the text side on hover, tap or focus; the photo stays in view */
+html.v6 .pt-has-quote { cursor: default; outline: none; }
+html.v6 .pt-quote { position: absolute; z-index: 3; top: 0; bottom: 0; right: 0; left: 45%; display: flex; flex-direction: column; justify-content: center; gap: 12px; padding: 24px 28px; background: linear-gradient(150deg, rgba(85,105,167,.97), rgba(38,49,94,.97)); color: #fff; clip-path: inset(0 0 0 100%); transition: clip-path .55s cubic-bezier(.22,.7,.2,1); }
+html.v6 .pt-quote > * { opacity: 0; transform: translateY(8px); transition: opacity .35s ease, transform .45s cubic-bezier(.22,.7,.2,1); }
+html.v6 .pt-quote p { margin: 0; font-family: var(--serif, Georgia, serif); font-style: italic; font-size: 1.05rem; line-height: 1.5; }
+html.v6 .pt-qmark { width: 28px; color: #F2C3A6; }
+html.v6 .pt-qby { font-size: .8rem; letter-spacing: .04em; color: #F2C3A6; }
+html.v6 .pt-has-quote:hover .pt-quote, html.v6 .pt-has-quote:focus-visible .pt-quote, html.v6 .pt-has-quote.is-open .pt-quote { clip-path: inset(0 0 0 0); }
+html.v6 .pt-has-quote:hover .pt-quote > *, html.v6 .pt-has-quote:focus-visible .pt-quote > *, html.v6 .pt-has-quote.is-open .pt-quote > * { opacity: 1; transform: none; transition-delay: .18s; }
+html.v6 .pt-has-quote:focus-visible { box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--peri-700, #5569A7); }
+@media (max-width: 900px) { html.v6 .pt-quote { left: 42%; padding: 18px 20px; } html.v6 .pt-quote p { font-size: .95rem; } }
+@media (prefers-reduced-motion: reduce) { html.v6 .pt-quote, html.v6 .pt-quote > * { transition: none; } }
+html.a11y-still .pt-quote, html.a11y-still .pt-quote > * { transition: none !important; }
+@media (max-width: 760px) { html.v6 .pt-quote { gap: 8px; padding: 14px 16px; } html.v6 .pt-quote p { font-size: .86rem; line-height: 1.4; } html.v6 .pt-qmark { width: 20px; } html.v6 .pt-qby { font-size: .72rem; } }
+/* Chairperson photo: exactly the judges' size at every width */
+html.v6 .oc-mini .oc-lead .cm-ph { width: clamp(84px, 9vw, 128px) !important; height: clamp(84px, 9vw, 128px) !important; }
+html.v6 .oc-mini .oc-lead { padding: 6px 28px 6px 6px; }
+/* Footer starts cleanly after the content, no scene above it */
+html.v6 .site-footer { margin-top: 0; }
+html.v6 main[data-coming-soon] + .site-footer { margin-top: 0; }
+html.v6 main[data-coming-soon] { padding-bottom: clamp(56px, 7vw, 100px); }

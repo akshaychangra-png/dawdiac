@@ -162,8 +162,10 @@
     };
     scene.classList.add('fl-intro');
     frame(FROM);
-    const start = performance.now();
+    let start = 0;
     const tick = (now) => {
+      // Start the clock on the first visible frame (a prerendered page waits until it is shown).
+      if (!start) start = now;
       const p = Math.min(1, (now - start) / DURATION);
       if (doc.classList.contains('a11y-still')) return finish();
       frame(FROM + (1 - FROM) * p);
@@ -201,3 +203,51 @@
     });
   }
 })();
+
+/* Watch the sessions: hover to flick through a year's sessions, click to play the first one here. */
+(() => {
+  const frames = document.querySelectorAll('.wv-frame[data-yt]');
+  if (!frames.length) return;
+  const still = () => document.documentElement.classList.contains('a11y-still') || matchMedia('(prefers-reduced-motion: reduce)').matches;
+  frames.forEach((b) => {
+    const img = b.querySelector('img');
+    const ids = (b.dataset.reel || '').split(',').filter(Boolean);
+    let i = 0, timer = 0;
+    // Warm the preview frames so the flick-through doesn't flash blank.
+    const warm = () => ids.slice(1).forEach((id) => { new Image().src = `https://i.ytimg.com/vi/${id}/mqdefault.jpg`; });
+    const start = () => {
+      if (timer || still() || ids.length < 2) return;
+      warm();
+      b.classList.add('is-previewing');
+      timer = setInterval(() => {
+        i = (i + 1) % ids.length;
+        img.src = `https://i.ytimg.com/vi/${ids[i]}/${i ? 'mqdefault' : 'hqdefault'}.jpg`;
+      }, 1100);
+    };
+    const stop = () => {
+      clearInterval(timer); timer = 0; i = 0;
+      b.classList.remove('is-previewing');
+      img.src = `https://i.ytimg.com/vi/${ids[0] || b.dataset.yt}/hqdefault.jpg`;
+    };
+    b.addEventListener('pointerenter', start);
+    b.addEventListener('pointerleave', stop);
+    b.addEventListener('focus', start);
+    b.addEventListener('blur', stop);
+    b.addEventListener('click', () => {
+      stop();
+      const f = document.createElement('iframe');
+      f.src = `https://www.youtube-nocookie.com/embed/${b.dataset.yt}?autoplay=1&rel=0`;
+      f.title = b.getAttribute('aria-label') || 'Video';
+      f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+      f.allowFullscreen = true;
+      f.className = 'wv-player';
+      b.replaceWith(f);
+    });
+  });
+})();
+
+/* Patron cards: tap to show or hide the quote on touch screens */
+document.querySelectorAll('.pt-has-quote').forEach(function (card) {
+  card.addEventListener('click', function () { if (matchMedia('(hover: none)').matches) card.classList.toggle('is-open'); });
+  card.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); card.classList.toggle('is-open'); } });
+});
