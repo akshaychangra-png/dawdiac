@@ -589,3 +589,66 @@ html.v6 .ci-fact .ci-ico svg { width: 24px; height: 24px; }
   html.v6 .ci-fact:nth-child(4):hover .ci-ico { color: #c56d4c; }
 }
 html.v6 .ci-fact:focus-within .ci-ico { background: #fff; color: var(--peri-700); }
+
+/* ---------- About: the Weekend (left) | rotating DAW and DIAC photos (middle) | DIAC (right) ---------- */
+html.v6 .ab-split { grid-template-columns: minmax(0, 1fr) minmax(0, .92fr) minmax(0, 1fr); gap: clamp(28px, 3.4vw, 56px); align-items: center; }
+html.v6 .ab-split > .photo-block { display: none; }
+html.v6 .ab-split h2 { font-size: clamp(1.7rem, 2.3vw, 2.35rem); }
+html.v6 .ab-diac .ticks { margin: 4px 0 22px; }
+html.v6 .ab-diac .ticks li { font-size: .95rem; }
+html.v6 .ab-split { align-items: start; }
+html.v6 .ab-split > .v6-about-lanes { align-self: stretch; }
+html.v6 .ab-split .v6-about-kicker { min-height: 1.1em; }
+html.v6 .ab-diac .v6-more .btn { margin-top: 4px; }
+@media (max-width: 1100px) {
+  html.v6 .ab-split { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  html.v6 .ab-split > .v6-about-lanes { grid-column: 1 / -1; order: -1; }
+}
+@media (max-width: 760px) {
+  html.v6 .ab-split { grid-template-columns: minmax(0, 1fr); }
+  html.v6 .ab-split > .v6-about-lanes { order: 0; }
+}
+
+/* Organising Committee, now its own section further down the page */
+html.v6 #committee .oc-mini { margin-top: 0; }
+html.v6 #committee .center-head { margin-bottom: 8px; }
+
+/* Hero: DAW and DIAC logos shown large in the sky, among the clouds */
+html.v6 .hero-logos { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+html.v6 .hl-badge { position: absolute; display: grid; place-items: center; padding: 18px 26px; }
+html.v6 .hl-badge::before { content: ""; position: absolute; inset: -14px -30px; z-index: -1; background: radial-gradient(closest-side, rgba(255,255,255,.96), rgba(255,255,255,.7) 60%, rgba(255,255,255,0)); }
+html.v6 .hl-badge img { display: block; width: clamp(150px, 12.5vw, 200px); height: auto; }
+html.v6 .hl-daw { left: clamp(24px, 6vw, 110px); top: calc(var(--header-h) + 15%); }
+html.v6 .hl-diac { right: clamp(24px, 6vw, 110px); top: calc(var(--header-h) + 13%); }
+@media (max-width: 1199px) {
+  html.v6 .hero-logos { position: static; display: flex; justify-content: center; align-items: center; gap: clamp(18px, 4vw, 36px); padding-top: calc(var(--header-h) + 14px); margin-bottom: -6px; }
+  html.v6 .hl-badge { position: relative; left: auto; right: auto; top: auto; padding: 6px 10px; }
+  html.v6 .hl-badge::before { inset: -6px -14px; }
+  html.v6 .hl-badge img { width: clamp(104px, 18vw, 150px); }
+  html.v6 .hl-daw { border-right: 1.5px solid rgba(85,105,167,.25); padding-right: clamp(18px, 4vw, 36px); }
+}
+
+/* Hover on the About buttons made the four tiles below flash: the button's lift creates and drops a
+   compositing layer mid-hover, and the tiles (which still carry reveal transitions) were re-rastered with it.
+   Keep the tiles on their own stable layer, and give buttons in the About columns a colour-only hover. */
+html.v6 #weekend .tiles .tile { will-change: transform; backface-visibility: hidden; }
+@media (hover: hover) {
+  html.v6 .ab-split .btn:hover, html.v6 .v6-more .btn:hover { transform: none; }
+}
+
+/* V1 / V2 design switch in the hero (V1 = the published homepage, V2 = the new layout) */
+html.v6 .ver-switch { position: absolute; z-index: 5; left: 50%; bottom: 18px; transform: translateX(-50%); display: inline-flex; padding: 4px; gap: 4px; background: rgba(255,255,255,.92); border: 1.5px solid rgba(85,105,167,.3); border-radius: 999px; box-shadow: 0 10px 24px -14px rgba(38,49,94,.5); }
+html.v6 .ver-switch a { min-width: 52px; padding: 8px 14px; border-radius: 999px; font: 700 .85rem/1 var(--display); letter-spacing: .06em; text-align: center; text-decoration: none; color: var(--peri-700); }
+html.v6 .ver-switch a[aria-current="page"] { background: var(--peri-700); color: #fff; }
+html.v6 .ver-switch a:not([aria-current]):hover { background: var(--peri-200, #cfd6ee); }
+html.v6 .ver-switch a:focus-visible { outline: 3px solid var(--apri-500); outline-offset: 2px; }
+/* Moved to the top right of the hero, just under the header */
+html.v6 .ver-switch { left: auto; bottom: auto; transform: none; right: clamp(16px, 3vw, 40px); top: calc(var(--header-h) + 14px); }
+@media (max-width: 1199px) {
+  html.v6 .ver-switch a { min-width: 44px; padding: 7px 12px; font-size: .8rem; }
+  html.v6 .hero-logos { padding-top: calc(var(--header-h) + 64px); }
+}
+/* V1 has no logo row, so on phones push its title below the switch */
+@media (max-width: 760px) {
+  html.v6 #hero.photo-hero:not(:has(.hero-logos)) .hero-copy { padding-top: calc(var(--header-h) + 62px); }
+}

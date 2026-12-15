@@ -261,3 +261,4 @@ document.querySelectorAll('.pt-has-quote').forEach(function (card) {
   });
   card.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); card.classList.toggle('is-open'); } });
 });
+
