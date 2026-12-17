@@ -27,9 +27,12 @@
     });
   });
 
-  /* Media gallery: show more + lightbox (one grid per edition year; the lightbox stays within that year) */
+  /* Media gallery: show more + lightbox (one grid per edition year; the lightbox stays within that year).
+     On the Gallery page also: edition cards update the photo count, and Grid / Masonry / Slideshow views. */
   const grids = [...document.querySelectorAll('.media-grid')];
   const box = document.querySelector('.lightbox');
+  const band = document.querySelector('.gal-band');
+  const view = () => (band ? band.dataset.view : 'grid');
   if (grids.length && box) {
     const pic = box.querySelector('img');
     const cap = box.querySelector('p');
@@ -70,7 +73,37 @@
         });
       }
       refreshMore();
-      buttons.forEach((b, i) => b.addEventListener('click', () => open(buttons, i, b)));
+
+      /* Slideshow: a large photo above the thumbnails of the same year */
+      const stage = scope.querySelector && scope.querySelector('.gal-show');
+      let cur = 0;
+      const stageImg = stage && stage.querySelector('.gs-open img');
+      const stageCap = stage && stage.querySelector('.gs-cap');
+      const setStage = (i, scroll) => {
+        if (!stage) return;
+        cur = (i + buttons.length) % buttons.length;
+        const b = buttons[cur];
+        stageImg.src = b.dataset.full;
+        stageImg.alt = b.querySelector('img').alt;
+        stageImg.style.animation = 'none'; void stageImg.offsetWidth; stageImg.style.animation = '';
+        stageCap.textContent = `${cur + 1} / ${buttons.length}`;
+        buttons.forEach((x) => x.classList.toggle('is-current', x === b));
+        if (scroll) b.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
+      };
+      if (stage) {
+        stage.querySelector('.gs-prev').addEventListener('click', () => setStage(cur - 1, true));
+        stage.querySelector('.gs-next').addEventListener('click', () => setStage(cur + 1, true));
+        stage.querySelector('.gs-open').addEventListener('click', (e) => open(buttons, cur, e.currentTarget));
+        stage.addEventListener('keydown', (e) => {
+          if (e.key === 'ArrowRight') { e.preventDefault(); setStage(cur + 1, true); }
+          if (e.key === 'ArrowLeft') { e.preventDefault(); setStage(cur - 1, true); }
+        });
+        grid.stageInit = () => { if (!stageImg.getAttribute('src')) setStage(0); };
+      }
+      buttons.forEach((b, i) => b.addEventListener('click', () => {
+        if (stage && view() === 'slideshow') setStage(i, true);
+        else open(buttons, i, b);
+      }));
     });
     box.querySelector('.lb-close').addEventListener('click', close);
     box.querySelector('.lb-prev').addEventListener('click', () => show(at - 1));
@@ -82,6 +115,34 @@
       if (e.key === 'ArrowRight') show(at + 1);
       if (e.key === 'ArrowLeft') show(at - 1);
     });
+  }
+
+  if (band) {
+    const initStages = () => { if (view() === 'slideshow') grids.forEach((g) => g.stageInit && g.stageInit()); };
+    band.querySelectorAll('.gal-views [data-view]').forEach((btn, i, all) => {
+      btn.addEventListener('click', () => {
+        band.dataset.view = btn.dataset.view;
+        all.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+        initStages();
+      });
+    });
+    /* Edition cards: keep the count, the edition line and the caps line in step with the selected year */
+    const cards = [...band.querySelectorAll('.gal-ed')];
+    const count = band.querySelector('[data-gal-count]');
+    const ed = band.querySelector('[data-gal-ed]');
+    const meta = band.querySelector('[data-gal-meta]');
+    const title = (t) => t.replace(/\b\w/g, (c) => c.toUpperCase());
+    const sync = () => {
+      const c = cards.find((x) => x.getAttribute('aria-selected') === 'true') || cards[0];
+      const { year, count: n, ed: e } = c.dataset;
+      count.textContent = `${n} Photographs`;
+      ed.textContent = `DAW ${year} · ${title(e)}`;
+      meta.textContent = `DAW ${year} · ${e} · ${n} photographs`;
+      initStages();
+    };
+    const mo = new MutationObserver(sync);
+    cards.forEach((c) => mo.observe(c, { attributes: true, attributeFilter: ['aria-selected'] }));
+    sync();
   }
 
   /* Video library: load the YouTube player only when asked */

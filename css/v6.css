@@ -636,7 +636,6 @@ html.v6 .pt-card:not(.pt-has-quote) .pt-quote { display: none; }
 }
 .yr-switch .yr-opt:focus { outline: none; }
 .yr-switch .yr-opt:focus-visible { outline: none; box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--apri-500, #EFA47F); }
-.gal-tabs.yr-switch { margin: 6px 0 26px; }
 @media (max-width: 600px) {
   .yr-switch { width: 100%; }
   .yr-switch .yr-opt { flex: 1 1 0; min-width: 0; padding: 12px 8px 14px; }
