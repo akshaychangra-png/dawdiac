@@ -827,18 +827,11 @@ main[data-coming-soon] + .site-footer .foot-landscape { height: clamp(124px, 22v
    Header with a small hill-and-tree scene, three edition cards on a timeline, a photo count,
    and three views of each year's photos (grid, masonry, slideshow). */
 .gal-band { padding-top: clamp(40px, 5vw, 72px); overflow: hidden; }
-.gal-head { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 520px); align-items: end; gap: 24px; margin-bottom: clamp(26px, 3vw, 40px); }
+.gal-head { position: relative; display: block; margin-bottom: clamp(26px, 3vw, 40px); }
 .gal-kicker { display: inline-flex; align-items: center; gap: 12px; margin: 0 0 10px; font: italic 600 clamp(20px, 1.8vw, 24px)/1 var(--serif); color: var(--apri-600); }
 .gal-kicker::after { content: ""; width: 44px; height: 2px; border-radius: 2px; background: var(--apri-500); }
 .gal-head h2 { margin: 0 0 12px; font: 700 clamp(34px, 4.2vw, 54px)/1.04 var(--display); color: var(--ink-deep); letter-spacing: -.005em; }
 .gal-sub { margin: 0; max-width: 46ch; font-size: clamp(16px, 1.3vw, 18px); color: #6b7393; }
-.gal-scene { position: relative; height: clamp(150px, 15vw, 210px); margin-right: calc(-1 * clamp(16px, 4vw, 48px));
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 32%); mask-image: linear-gradient(90deg, transparent, #000 32%); }
-.gs-hills { position: absolute; inset: auto 0 0 0; width: 100%; height: 72%; }
-.gs-tree { position: absolute; bottom: 14%; height: auto; }
-.gs-t1 { right: 34%; width: 13%; bottom: 22%; }
-.gs-t2 { right: 15%; width: 15%; bottom: 26%; }
-.gs-t3 { right: 2%; width: 10%; bottom: 12%; }
 
 .gal-picker { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: clamp(20px, 3vw, 44px); }
 .gal-eds { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 1.6vw, 22px); padding-bottom: 38px; }
@@ -890,11 +883,14 @@ main[data-coming-soon] + .site-footer .foot-landscape { height: clamp(124px, 22v
 .gal-band .media-grid button { display: block; width: 100%; margin: 0; padding: 0; border: 0; border-radius: 18px; overflow: hidden; aspect-ratio: 4 / 3; background: #EEF1FA; cursor: zoom-in; }
 .gal-band .media-grid button[hidden] { display: none; }
 .gal-band .media-grid img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 0; }
-/* Masonry: photos keep their own shape */
-.gal-band[data-view="masonry"] .media-grid { display: block; columns: 4 220px; column-gap: clamp(12px, 1.4vw, 20px); }
-.gal-band[data-view="masonry"] .media-grid button { aspect-ratio: auto; margin-bottom: clamp(12px, 1.4vw, 20px); break-inside: avoid; }
-.gal-band[data-view="masonry"] .media-grid button[hidden] { display: none; }
-.gal-band[data-view="masonry"] .media-grid img { height: auto; }
+/* Masonry: an editorial mosaic. Tiles of mixed sizes (large squares, wide and tall ones) repeat every 10 photos. */
+.gal-band[data-view="masonry"] .media-grid { grid-auto-rows: clamp(120px, 13vw, 210px); grid-auto-flow: dense; }
+.gal-band[data-view="masonry"] .media-grid button { aspect-ratio: auto; height: 100%; }
+.gal-band[data-view="masonry"] .media-grid button:nth-child(10n + 1) { grid-column: span 2; grid-row: span 2; }
+.gal-band[data-view="masonry"] .media-grid button:nth-child(10n + 4) { grid-row: span 2; }
+.gal-band[data-view="masonry"] .media-grid button:nth-child(10n + 6) { grid-column: span 2; }
+.gal-band[data-view="masonry"] .media-grid button:nth-child(10n + 8) { grid-column: span 2; grid-row: span 2; }
+.gal-band[data-view="masonry"] .media-grid button:nth-child(10n + 9) { grid-row: span 2; }
 /* Slideshow: one large photo with a strip of thumbnails */
 .gal-show { display: none; }
 .gal-band[data-view="slideshow"] .gal-show { position: relative; display: block; margin: 0 0 16px; border-radius: 22px; overflow: hidden; background: var(--ink-deep); height: clamp(300px, 64vh, 620px); }
@@ -915,15 +911,12 @@ main[data-coming-soon] + .site-footer .foot-landscape { height: clamp(124px, 22v
 .gal-band[data-view="slideshow"] .media-grid button:hover img { transform: none; }
 
 @media (max-width: 1100px) {
-  .gal-head { grid-template-columns: minmax(0, 1fr) minmax(0, 360px); }
   .gal-picker { grid-template-columns: minmax(0, 1fr); }
   .gal-total { border-left: 0; padding-left: 0; margin-bottom: 0; min-height: 0; }
   .gal-band .media-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (max-width: 760px) {
-  .gal-head { grid-template-columns: minmax(0, 1fr); }
-  .gal-scene { position: absolute; right: 0; top: -10px; width: 52%; height: 110px; opacity: .55; z-index: -1; }
-  .gal-eds { gap: 8px; padding-bottom: 32px; }
+    .gal-eds { gap: 8px; padding-bottom: 32px; }
   .gal-ed { padding: 14px 12px; border-radius: 16px; gap: 4px; }
   .ge-label { font-size: 9.5px; letter-spacing: .1em; }
   .ge-year { font-size: 26px; }
@@ -936,8 +929,7 @@ main[data-coming-soon] + .site-footer .foot-landscape { height: clamp(124px, 22v
   .gal-views { width: 100%; } .gal-views button { flex: 1; justify-content: center; padding: 10px 8px; font-size: 13px; }
   .gal-band .media-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
   .gal-band .media-grid button { border-radius: 12px; }
-  .gal-band[data-view="masonry"] .media-grid { columns: 2; column-gap: 10px; }
-  .gal-band[data-view="masonry"] .media-grid button { margin-bottom: 10px; }
+  .gal-band[data-view="masonry"] .media-grid { grid-auto-rows: 120px; }
   .gal-band[data-view="slideshow"] .gal-show { height: auto; aspect-ratio: 4 / 3; border-radius: 16px; }
   .gs-nav { width: 38px; height: 38px; margin-top: -19px; } .gs-prev { left: 8px; } .gs-next { right: 8px; }
   .gal-band[data-view="slideshow"] .media-grid button { width: 96px; }
