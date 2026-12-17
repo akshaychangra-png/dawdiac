@@ -419,16 +419,6 @@
   border-radius: 12px;
 }
 
-.hero-photo-lane-center {
-  display: grid;
-  align-content: center;
-  gap: var(--lane-gap);
-}
-
-.hero-photo-lane-center .hero-photo-court {
-  height: calc(var(--lane-tile) * 1.65);
-}
-
 .hero-photo-lane-cycle {
   display: grid;
   gap: var(--lane-gap);
@@ -437,7 +427,10 @@
 
 .hero-photo-lane-cycle img:nth-child(even) { height: calc(var(--lane-tile) * 1.3); }
 .hero-photo-lane-track { animation: hero-photo-lane-scroll 34s linear infinite; }
-.hero-photo-lane-right .hero-photo-lane-track { animation-direction: reverse; animation-duration: 39s; }
+.hero-photo-lane-center .hero-photo-lane-track { animation-direction: reverse; animation-duration: 39s; }
+.hero-photo-lane-right .hero-photo-lane-track { animation-duration: 140s; }
+/* Portrait photo: keep her face in the frame */
+.hero-photo-lane img[src$="lane-2025-03.webp"] { object-position: 50% 18%; }
 
 @keyframes hero-photo-lane-scroll {
   to { transform: translateY(-50%); }

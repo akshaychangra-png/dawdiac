@@ -471,11 +471,13 @@ p { margin: 0 0 14px; }
 .gal-btns { display: flex; gap: 10px; margin-bottom: 26px; }
 .round {
   width: 48px; height: 48px; border-radius: 50%; border: 2px solid var(--peri-700);
-  background: #fff; color: var(--peri-700); font-size: 20px; cursor: pointer;
+  display: grid; place-items: center; padding: 0;
+  background: #fff; color: var(--peri-700); font: 500 20px/1 var(--sans); cursor: pointer;
   transition: background-color .2s, color .2s, transform .15s;
 }
 .round:hover { background: var(--peri-700); color: #fff; }
 .round:active { transform: scale(.94); }
+.round .round-ico { width: 22px; height: 22px; display: block; }
 .gallery {
   display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory;
   --gut: max(5vw, 20px, (100% - 1180px) / 2);
