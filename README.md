@@ -27,7 +27,8 @@ Static site, no build step. Brand colours, type and copy follow the DAW 2027 des
 
 On macOS, double-click `start-preview.command` in Finder. You can also run
 `./start-preview.command` from this directory in Terminal. The launcher uses
-Python 3 to serve the project at http://127.0.0.1:8767/.
+Python 3 (preview-server.py) to serve the project at http://127.0.0.1:8767/
+with the same clean URLs as Vercel, so links like /gallery work locally.
 
 Keep the server window open while reviewing. Refresh the same browser tab
 after edits. Press Control-C in the server window to stop it.

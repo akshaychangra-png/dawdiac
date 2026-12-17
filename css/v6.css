@@ -596,3 +596,50 @@ html.v6 #weekend .tiles .tile { will-change: transform; backface-visibility: hid
 /* Patron quotes are hidden until the client sends the real quotations.
    To bring them back, add "pt-has-quote" and tabindex="0" to each .pt-card and delete this rule. */
 html.v6 .pt-card:not(.pt-has-quote) .pt-quote { display: none; }
+
+/* ---------- Year switch: one segmented control for Past Editions (homepage) and the Gallery tabs ----------
+   A soft white pill; the selected year sits on a periwinkle tile. Replaces the dots-on-a-line timeline. */
+.yr-switch {
+  position: relative; display: flex; width: max-content; max-width: 100%; margin: 28px auto 0; padding: 6px; gap: 4px;
+  background: #fff; border: 1px solid rgba(85,105,167,.18); border-radius: 22px;
+  box-shadow: 0 1px 2px rgba(38,49,94,.06), 0 14px 34px -18px rgba(38,49,94,.35);
+  overflow-x: auto; scrollbar-width: none;
+}
+.yr-switch::-webkit-scrollbar { display: none; }
+.yr-switch.tl-bar { grid-template-columns: none; padding-top: 6px; }
+.yr-switch.tl-bar::before, .yr-switch .tl-year::before { content: none; }
+.yr-switch .yr-opt {
+  position: relative; flex: 1 0 auto; display: grid; justify-items: center; align-content: center; gap: 5px;
+  min-width: clamp(118px, 14vw, 168px); padding: 14px 22px; margin: 0;
+  border: 0; border-radius: 16px; background: transparent; color: var(--ink, #26315E); font: inherit;
+  cursor: pointer; -webkit-tap-highlight-color: transparent;
+  transition: background-color .25s ease, color .25s ease, box-shadow .25s ease;
+}
+.yr-switch .yr-opt b { font: 750 clamp(22px, 2vw, 28px)/1 var(--display); letter-spacing: .01em; color: var(--peri-500, #7083bf); transition: color .25s ease; }
+.yr-switch .yr-opt :is(span, small) {
+  font: 600 12px/1.2 var(--sans, inherit); letter-spacing: .04em; text-transform: none; white-space: nowrap;
+  color: var(--muted, #5b6380); transition: color .25s ease;
+}
+@media (hover: hover) {
+  .yr-switch .yr-opt:not([aria-selected="true"]):hover { background: rgba(85,105,167,.08); }
+  .yr-switch .yr-opt:not([aria-selected="true"]):hover b { color: var(--peri-700, #5569A7); }
+}
+.yr-switch .yr-opt[aria-selected="true"] {
+  background: linear-gradient(150deg, #5569A7, #26315E);
+  box-shadow: 0 10px 20px -12px rgba(38,49,94,.8), inset 0 1px 0 rgba(255,255,255,.14);
+}
+.yr-switch .yr-opt[aria-selected="true"] b { color: #fff; }
+.yr-switch .yr-opt[aria-selected="true"] :is(span, small) { color: rgba(255,255,255,.82); }
+.yr-switch .yr-opt[aria-selected="true"]::after {
+  content: ""; position: absolute; left: 50%; bottom: 7px; width: 18px; height: 3px; margin-left: -9px;
+  border-radius: 3px; background: var(--apri-500, #EFA47F);
+}
+.yr-switch .yr-opt:focus { outline: none; }
+.yr-switch .yr-opt:focus-visible { outline: none; box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--apri-500, #EFA47F); }
+.gal-tabs.yr-switch { margin: 6px 0 26px; }
+@media (max-width: 600px) {
+  .yr-switch { width: 100%; }
+  .yr-switch .yr-opt { flex: 1 1 0; min-width: 0; padding: 12px 8px 14px; }
+  .yr-switch .yr-opt :is(span, small) { font-size: 10.5px; letter-spacing: .02em; white-space: normal; text-align: center; }
+}
+html.a11y-still .yr-switch .yr-opt, html.a11y-still .yr-switch .yr-opt * { transition: none !important; }
