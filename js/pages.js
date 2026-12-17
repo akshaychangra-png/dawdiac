@@ -112,6 +112,15 @@
     document.addEventListener('keydown', (e) => {
       if (box.hidden) return;
       if (e.key === 'Escape') close();
+      /* Keep Tab and Shift+Tab inside the viewer while it is open */
+      if (e.key === 'Tab') {
+        const f = [...box.querySelectorAll('button:not([disabled])')].filter((b) => b.offsetParent !== null);
+        if (!f.length) return;
+        const first = f[0], last = f[f.length - 1];
+        if (!box.contains(document.activeElement)) { e.preventDefault(); first.focus(); }
+        else if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
       if (e.key === 'ArrowRight') show(at + 1);
       if (e.key === 'ArrowLeft') show(at - 1);
     });
