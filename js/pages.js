@@ -27,33 +27,23 @@
     });
   });
 
-  /* Media gallery: show more + lightbox */
-  const grid = document.querySelector('.media-grid');
-  if (grid) {
-    const buttons = [...grid.querySelectorAll('button')];
-    const more = document.querySelector('[data-more]');
-    const step = Number(grid.dataset.step) || 24;
-    const refreshMore = () => { if (more) more.hidden = !buttons.some((b) => b.hidden); };
-    if (more) {
-      more.addEventListener('click', () => {
-        buttons.filter((b) => b.hidden).slice(0, step).forEach((b) => { b.hidden = false; });
-        refreshMore();
-      });
-    }
-    refreshMore();
-
-    const box = document.querySelector('.lightbox');
+  /* Media gallery: show more + lightbox (one grid per edition year; the lightbox stays within that year) */
+  const grids = [...document.querySelectorAll('.media-grid')];
+  const box = document.querySelector('.lightbox');
+  if (grids.length && box) {
     const pic = box.querySelector('img');
     const cap = box.querySelector('p');
+    let set = [];
     let at = 0;
     let opener = null;
     const show = (i) => {
-      at = (i + buttons.length) % buttons.length;
-      pic.src = buttons[at].dataset.full;
-      pic.alt = buttons[at].querySelector('img').alt;
-      cap.textContent = `${at + 1} / ${buttons.length}`;
+      at = (i + set.length) % set.length;
+      pic.src = set[at].dataset.full;
+      pic.alt = set[at].querySelector('img').alt;
+      cap.textContent = `${at + 1} / ${set.length}`;
     };
-    const open = (i, from) => {
+    const open = (buttons, i, from) => {
+      set = buttons;
       opener = from;
       show(i);
       box.hidden = false;
@@ -67,7 +57,21 @@
       setTimeout(() => { box.hidden = true; }, 250);
       if (opener) opener.focus();
     };
-    buttons.forEach((b, i) => b.addEventListener('click', () => open(i, b)));
+    grids.forEach((grid) => {
+      const buttons = [...grid.querySelectorAll('button')];
+      const scope = grid.closest('.gal-panel') || document;
+      const more = scope.querySelector('[data-more]');
+      const step = Number(grid.dataset.step) || 24;
+      const refreshMore = () => { if (more) more.hidden = !buttons.some((b) => b.hidden); };
+      if (more) {
+        more.addEventListener('click', () => {
+          buttons.filter((b) => b.hidden).slice(0, step).forEach((b) => { b.hidden = false; });
+          refreshMore();
+        });
+      }
+      refreshMore();
+      buttons.forEach((b, i) => b.addEventListener('click', () => open(buttons, i, b)));
+    });
     box.querySelector('.lb-close').addEventListener('click', close);
     box.querySelector('.lb-prev').addEventListener('click', () => show(at - 1));
     box.querySelector('.lb-next').addEventListener('click', () => show(at + 1));

@@ -822,3 +822,8 @@ main[data-coming-soon] + .site-footer .foot-landscape { height: clamp(124px, 22v
 /* A closed list must be truly gone: hidden removes it, and it never takes taps unless open */
 .ds-panel[hidden] { display: none !important; }
 .ds-panel:not(.is-open) { pointer-events: none; }
+
+/* Gallery: one tab per edition year */
+.gal-tabs .daytab { min-width: 118px; }
+.gal-count { margin: 0 0 18px; font: 700 13px/1.3 var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--peri-700, #5569A7); }
+.gal-panel .media-grid img { height: auto; }
